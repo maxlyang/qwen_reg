@@ -1,0 +1,20 @@
+# Checkpoints and outputs
+ska-retrofit/
+ska-finetune/
+ska-continued/
+ska-fixed/
+ska-retrieval/
+ska-finetune-output/
+fresh-init/
+*.pt
+*.bin
+*.safetensors
+
+# Data
+*.cache
+__pycache__/
+*.pyc
+
+# Environment
+ska-env/
+.env
