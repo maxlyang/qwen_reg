@@ -1,0 +1,20 @@
+# Core runtime
+torch
+transformers
+datasets
+accelerate
+sentencepiece
+safetensors
+
+# Data / media
+pillow
+
+# Plotting for qwen_ska_reg/display.py
+matplotlib
+
+# Experiment / logging
+wandb
+
+# Optional but expected by parts of the repo on GPU systems
+triton
+deepspeed

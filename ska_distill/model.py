@@ -157,10 +157,12 @@ class SKAModel(nn.Module):
       Just runs the model normally (SKA in place of attention).
     """
 
-    def __init__(self, base_model: nn.Module, config):
+    def __init__(self, base_model: nn.Module, config, ska_cls=SKAModule, ska_kwargs=None):
         super().__init__()
         self.config = config
         self.base_model = base_model
+        self.ska_cls = ska_cls
+        self.ska_kwargs = ska_kwargs or {}
 
         d_model, n_heads, head_dim = _get_attn_dims(base_model)
         layers = _get_layers(base_model)
@@ -179,7 +181,7 @@ class SKAModel(nn.Module):
         # ---- Create SKA modules ----
         self.ska_modules = nn.ModuleDict()
         for idx in self.replace_indices:
-            ska = SKAModule(
+            ska = ska_cls(
                 d_model=d_model,
                 n_heads=n_heads,
                 rank=config.ska_rank,
@@ -189,6 +191,7 @@ class SKAModel(nn.Module):
                 power_K=config.ska_power_K,
                 chunk_size=config.ska_chunk_size,
                 backend=config.ska_backend,
+                **self.ska_kwargs,
             )
             self.ska_modules[str(idx)] = ska
 
@@ -366,6 +369,10 @@ class SKAModel(nn.Module):
     @torch.no_grad()
     def generate(self, *args, **kwargs):
         return self.base_model.generate(*args, **kwargs)
+
+    def get_cached_ska_inputs(self):
+        """Return detached residual-stream inputs captured ahead of each SKA layer."""
+        return dict(self._ska_inputs)
 
     def remove_frozen_attns(self):
         """Drop frozen attention copies to free memory (after training)."""
