@@ -573,6 +573,13 @@ def train_phase(model, loader, param_groups, args, device, ska_indices,
         labels = batch["labels"].to(device)
         attn_mask = batch["attention_mask"].to(device)
 
+        # Anneal intra_weight: 0.5 -> 0.15 over training
+        if hasattr(args, 'anneal_intra') and args.anneal_intra:
+            progress = min(step / max(total_steps * 0.7, 1), 1.0)
+            iw = 0.4 - progress * 0.25  # 0.4 -> 0.15 (continuing from phase3_1000)
+            for idx in ska_indices:
+                model.model.layers[idx].self_attn.ska.intra_weight = iw
+
         with torch.amp.autocast("cuda", dtype=torch.bfloat16):
             out = model(input_ids=input_ids, labels=labels,
                         attention_mask=attn_mask)
@@ -603,7 +610,7 @@ def train_phase(model, loader, param_groups, args, device, ska_indices,
                 )
 
                 print(f"[P{phase_name}] step {step}/{total_steps} | "
-                      f"loss {avg_loss:.4f} ppl {ppl:.1f} (best {best_ppl:.1f}) | "
+                      f"loss {avg_loss:.4f} ppl {ppl:.1f} (best {best_ppl:.1f}) | iw={getattr(model.model.layers[ska_indices[0]].self_attn.ska, "intra_weight", 0.5):.2f} | "
                       f"{tokens_so_far:.2f}B tok | {lrs}")
 
                 log_loss = 0.0
@@ -689,6 +696,7 @@ def main():
 
     p.add_argument("--warmup_steps", type=int, default=300)
     p.add_argument("--logging_steps", type=int, default=25)
+    p.add_argument("--anneal_intra", action="store_true", help="Anneal intra_weight 0.5->0.15")
     p.add_argument("--save_steps", type=int, default=2000)
 
     args = p.parse_args()

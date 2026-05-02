@@ -115,22 +115,16 @@ def _compute_chunk_stats_and_cholesky(z_f, zq_f, v_f, r, H, P, CS, ridge_eps):
     C_excl = torch.zeros_like(C_cumsum)
     C_excl[:, 1:] = C_cumsum[:, :-1]
 
-    # Batched Cholesky
+    # Return raw G (Cholesky moved to implicit backward function)
     BCH = B * C * H
     G_flat = G_excl.reshape(BCH, r, r)
     G_flat = 0.5 * (G_flat + G_flat.transpose(-1, -2))
 
-    L_flat, info = torch.linalg.cholesky_ex(G_flat)
-    G_jittered = G_flat + 1e-4 * eye_r.unsqueeze(0)
-    L_jittered, _ = torch.linalg.cholesky_ex(G_jittered)
-    needs_fix = (info > 0).unsqueeze(-1).unsqueeze(-1)
-    L_flat = torch.where(needs_fix, L_jittered, L_flat)
-
     M_flat = M_excl.reshape(BCH, r, r)
     C_flat = C_excl.reshape(BCH, P, r)
-    zq_flat = zq_c.permute(0, 1, 3, 4, 2).reshape(BCH, r, CS)
+    zq_flat = zq_c.permute(0, 1, 3, 2, 4).reshape(BCH, CS, r)  # [BCH, S, r]
 
-    return L_flat, M_flat, C_flat, zq_flat, (B, C, H, P, CS, T, T_padded, pad_len), (z_c, zq_c, v_c)
+    return G_flat, M_flat, C_flat, zq_flat, (B, C, H, P, CS, T, T_padded, pad_len), (z_c, zq_c, v_c)
 
 
 def _intra_chunk_causal_attention(z_c, zq_c, v_c, shapes):
@@ -207,7 +201,7 @@ def _post_cholesky_pytorch(L_flat, M_flat, C_flat, zq_flat, ssn_gamma,
     Z = torch.linalg.solve_triangular(L_flat, M_flat, upper=False)
     A_w = torch.linalg.solve_triangular(L_flat, Z.mT, upper=False).mT
     A_w, _ = _spectral_normalize_power_iter(A_w)
-    gamma_safe = torch.clamp(ssn_gamma, min=1.0, max=1.5)
+    gamma_safe = 0.3 + 0.7 * torch.sigmoid(ssn_gamma)  # smooth (0.3, 1.0), no dead gradients
     A_w = A_w * gamma_safe
 
     Bv_T = torch.cholesky_solve(C_flat.transpose(-1, -2), L_flat)
@@ -245,7 +239,7 @@ class SKAModule(nn.Module):
     Takes hidden_states [B, T, d_model], returns [B, T, d_model].
     """
     def __init__(self, d_model, n_heads, rank=48, head_dim=None,
-                 ridge_eps=1e-3, scale=1.5, power_K=4, chunk_size=64,
+                 ridge_eps=1e-3, scale=1.5, power_K=4, chunk_size=8,
                  backend='auto'):
         super().__init__()
         self.rank = rank
@@ -274,7 +268,18 @@ class SKAModule(nn.Module):
         self.eta = nn.Parameter(torch.tensor(scale))
         self.ssn_gamma = nn.Parameter(torch.tensor(1.0))
 
-    def forward(self, hidden_states):
+    def forward(self, hidden_states, state=None):
+        """
+        Forward pass with optional state for streaming generation.
+
+        Args:
+            hidden_states: [B, T, d_model]
+            state: None (chunked mode) or dict with accumulated statistics
+
+        Returns:
+            output: [B, T, d_model] if state is None
+            (output, new_state): if state is provided
+        """
         B, T, _ = hidden_states.shape
         r = self.rank
         H, P = self.H, self.P
@@ -283,6 +288,10 @@ class SKAModule(nn.Module):
         z = self.key_proj(hidden_states).reshape(B, T, H, r)
         zq = self.query_proj(hidden_states).reshape(B, T, H, r)
         v = self.value_proj(hidden_states).reshape(B, T, H, P)
+
+        # If state is provided, use streaming mode
+        if state is not None:
+            return self._forward_streaming(z, zq, v, hidden_states, state)
 
         ctx = torch.amp.autocast('cuda', enabled=False) if hidden_states.is_cuda \
               else nullcontext()
@@ -296,19 +305,150 @@ class SKAModule(nn.Module):
             z_f = z_f / max_norm
             zq_f = zq_f / max_norm
 
-            L_flat, M_flat, C_flat, zq_flat, shapes, chunks = \
+            G_flat, M_flat, C_flat, zq_flat, shapes, chunks = \
                 _compute_chunk_stats_and_cholesky(
                     z_f, zq_f, v_f, r, H, P, CS, self.ridge_eps)
             z_c, zq_c, v_c = chunks
 
-            y_hat = _post_cholesky_pytorch(
-                L_flat, M_flat, C_flat, zq_flat,
-                self.ssn_gamma, self.power_K, shapes,
-                z_c=z_c, zq_c=zq_c, v_c=v_c)
+            from ska_implicit import BlockCausalSKAFunction, _spectral_norm_scale
+
+            # Spectral normalization (detached)
+            if self.power_K > 0:
+                L_tmp = torch.linalg.cholesky(G_flat)
+                gamma_safe = 0.3 + 0.7 * torch.sigmoid(self.ssn_gamma)
+                alpha = _spectral_norm_scale(M_flat, L_tmp, gamma_safe)
+            else:
+                alpha = torch.ones(G_flat.shape[0], device=G_flat.device, dtype=G_flat.dtype)
+
+            # Implicit SKA: y = Cv (G^{-1} M)^K G^{-1} q
+            # No autograd through Cholesky
+            y_flat = BlockCausalSKAFunction.apply(
+                G_flat, M_flat, C_flat, zq_flat, alpha, self.power_K)
+
+            # y_flat: [BCH, CS, P] -> reshape
+            B_s, C_s, H_s, P_s, CS_s, T_s, T_pad, pad_len = shapes
+            y_hat = y_flat.reshape(B_s, C_s, H_s, CS_s, P_s)
+            y_hat = y_hat.permute(0, 1, 3, 2, 4).contiguous()  # [B, C, CS, H, P]
+            y_hat = y_hat.reshape(B_s, T_pad, H_s, P_s)
+            if pad_len > 0:
+                y_hat = y_hat[:, :T_s]
 
         y_hat = self.eta * y_hat.to(hidden_states.dtype)
         output = self.out_proj(y_hat.reshape(B, T, H * P))
         return output
+
+
+    def _forward_streaming(self, z, zq, v, hidden_states, state):
+        """Per-token streaming with state accumulation.
+
+        Processes tokens one at a time (or a short sequence), updating
+        the accumulated sufficient statistics.
+        """
+        import torch
+        B, T, H, r = z.shape
+        P = v.shape[-1]
+
+        # Initialize or unpack state
+        if state.get("G") is None:
+            device = z.device
+            dtype = torch.float32
+            state = {
+                "G": torch.zeros(B, H, r, r, device=device, dtype=dtype),
+                "M": torch.zeros(B, H, r, r, device=device, dtype=dtype),
+                "C_v": torch.zeros(B, H, P, r, device=device, dtype=dtype),
+                "z_prev": torch.zeros(B, H, r, device=device, dtype=dtype),
+                "max_norm": torch.ones(B, 1, 1, 1, device=device, dtype=dtype),
+                "t": 0,
+            }
+
+        G = state["G"]
+        M = state["M"]
+        C_v = state["C_v"]
+        z_prev = state["z_prev"]
+        t = state["t"]
+
+        outputs = []
+
+        for i in range(T):
+            z_t = z[:, i].float()     # [B, H, r]
+            zq_t = zq[:, i].float()   # [B, H, r]
+            v_t = v[:, i].float()     # [B, H, P]
+
+            # Normalize
+            norm_t = z_t.norm(dim=-1, keepdim=True).max(dim=1, keepdim=True)[0].clamp(min=1e-6)
+            z_t = z_t / norm_t
+            zq_t = zq_t / norm_t
+
+            # Update sufficient statistics
+            # G += z_t z_t^T
+            G = G + torch.einsum('bhr,bhs->bhrs', z_t, z_t)
+
+            # M += z_t z_prev^T (lag-one cross-covariance)
+            if t > 0:
+                M = M + torch.einsum('bhr,bhs->bhrs', z_t, z_prev)
+
+            # C_v += v_t z_t^T
+            C_v = C_v + torch.einsum('bhp,bhr->bhpr', v_t, z_t)
+
+            # Cholesky factorization
+            G_reg = G + self.ridge_eps * torch.eye(r, device=G.device, dtype=G.dtype)
+            G_sym = 0.5 * (G_reg + G_reg.transpose(-1, -2))
+            L = torch.linalg.cholesky(G_sym)  # [B, H, r, r]
+
+            # Whitened Koopman operator: A_w = L^{-1} M L^{-T}
+            Z_aw = torch.linalg.solve_triangular(L, M, upper=False)
+            A_w = torch.linalg.solve_triangular(
+                L, Z_aw.transpose(-1, -2), upper=False
+            ).transpose(-1, -2)
+
+            # Spectral normalization with learned gamma
+            gamma_safe = 0.3 + 0.7 * torch.sigmoid(self.ssn_gamma)
+            frob = torch.sqrt((A_w * A_w).sum(dim=(-1, -2), keepdim=True).clamp(min=1e-12))
+            scale = torch.maximum(frob, torch.ones_like(frob))
+            A_w = A_w / scale * gamma_safe
+
+            # Ridge retrieval: B_v = C_v G^{-1}
+            C_v_t = C_v.transpose(-1, -2)  # [B, H, r, P]
+            Bv_t = torch.linalg.solve_triangular(L, C_v_t, upper=False)
+            Bv_t = torch.linalg.solve_triangular(
+                L.transpose(-1, -2), Bv_t, upper=True
+            )
+            B_v = Bv_t.transpose(-1, -2)  # [B, H, P, r]
+
+            # Query whitening
+            w_q = torch.linalg.solve_triangular(
+                L, zq_t.unsqueeze(-1), upper=False
+            ).squeeze(-1)
+
+            # Power filter
+            w_f = w_q
+            for _ in range(self.power_K):
+                w_f = torch.einsum('bhrs,bhs->bhr', A_w, w_f)
+
+            # Readout
+            z_out = torch.einsum('bhrs,bhs->bhr', L, w_f)
+            y_t = self.eta * torch.einsum('bhpr,bhr->bhp', B_v, z_out)
+
+            outputs.append(y_t)
+
+            z_prev = z_t
+            t += 1
+
+        # Stack outputs
+        y_hat = torch.stack(outputs, dim=1)  # [B, T, H, P]
+        y_hat = y_hat.to(hidden_states.dtype)
+        output = self.out_proj(y_hat.reshape(B, T, H * P))
+
+        new_state = {
+            "G": G,
+            "M": M,
+            "C_v": C_v,
+            "z_prev": z_prev,
+            "max_norm": norm_t,
+            "t": t,
+        }
+
+        return output, new_state
 
     def extra_repr(self):
         return (f'd_model={self.d_model}, n_heads={self.H}, rank={self.rank}, '
