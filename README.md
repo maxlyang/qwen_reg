@@ -69,6 +69,8 @@ python3 -m qwen_ska_reg.run_experiment \
   --max_steps 20000
 ```
 
+By default no SKA checkpoint is written (saves ~500 MB per run). Pass `--save_checkpoint` to write `results/checkpoints/<run_name>/final/ska_weights.pt`.
+
 This:
 
 1. loads the pretrained Qwen model

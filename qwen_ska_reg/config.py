@@ -47,6 +47,7 @@ class ExperimentConfig:
 
     logging_steps: int = 10
     save_steps: int = 100
+    save_checkpoint: bool = False
     health_log_steps: int = 10
     max_metric_matrices: int = 64
 
@@ -115,6 +116,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     p.add_argument("--logging_steps", type=int, default=ExperimentConfig.logging_steps)
     p.add_argument("--save_steps", type=int, default=ExperimentConfig.save_steps)
+    p.add_argument("--save_checkpoint", action="store_true", default=False)
     p.add_argument("--health_log_steps", type=int, default=ExperimentConfig.health_log_steps)
     p.add_argument("--max_metric_matrices", type=int, default=ExperimentConfig.max_metric_matrices)
 
