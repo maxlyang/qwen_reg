@@ -25,6 +25,11 @@ def main():
     args = p.parse_args()
 
     path = Path(args.result_json)
+    if not path.exists():
+        # try repo-canonical location: <repo>/qwen_ska_reg/results/json/<name>.json
+        candidate = Path(__file__).parent / "results" / "json" / path.with_suffix(".json").name
+        if candidate.exists():
+            path = candidate
     data = json.loads(path.read_text())
     checkpoints = data.get("checkpoints", [])
     if not checkpoints:
