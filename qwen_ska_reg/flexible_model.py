@@ -93,22 +93,25 @@ def load_runtime(cfg: ExperimentConfig):
 
     ska_model = build_ska_model_from_base(base_model, cfg)
 
-    _cache_dir = Path(__file__).resolve().parent.parent / ".runtime" / "warm_init_cache"
-    _cache_path = _cache_dir / f"r{cfg.ska_rank}.pt"
+    if cfg.init_mode == "warm":
+        _cache_dir = Path(__file__).resolve().parent.parent / ".runtime" / "warm_init_cache"
+        _cache_path = _cache_dir / f"r{cfg.ska_rank}.pt"
 
-    if _cache_path.exists():
-        ska_model.ska_modules.load_state_dict(torch.load(_cache_path, map_location="cpu"))
+        if _cache_path.exists():
+            ska_model.ska_modules.load_state_dict(torch.load(_cache_path, map_location="cpu"))
+        else:
+            print(f"Warm init cache not found at {_cache_path} — running warm init (this will take a while)...")
+            from ska_distill.warm_init import warm_init_ska_from_attention
+            warm_init_ska_from_attention(
+                base_model, ska_model.ska_modules, ska_model.replace_indices,
+                rank=cfg.ska_rank, verbose=True,
+                attn_dict=dict(ska_model.frozen_attns),
+            )
+            _cache_dir.mkdir(parents=True, exist_ok=True)
+            torch.save({k: v.cpu() for k, v in ska_model.ska_modules.state_dict().items()}, _cache_path)
+            print(f"Warm init cache saved to {_cache_path}")
     else:
-        print(f"Warm init cache not found at {_cache_path} — running warm init (this will take a while)...")
-        from ska_distill.warm_init import warm_init_ska_from_attention
-        warm_init_ska_from_attention(
-            base_model, ska_model.ska_modules, ska_model.replace_indices,
-            rank=cfg.ska_rank, verbose=True,
-            attn_dict=dict(ska_model.frozen_attns),
-        )
-        _cache_dir.mkdir(parents=True, exist_ok=True)
-        torch.save({k: v.cpu() for k, v in ska_model.ska_modules.state_dict().items()}, _cache_path)
-        print(f"Warm init cache saved to {_cache_path}")
+        print(f"init_mode=random: using randomly initialized SKA weights (seed={cfg.seed})")
 
     ska_model = ska_model.to(device)
 
