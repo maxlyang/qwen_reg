@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
 RESULTS_DIR = Path(__file__).parent / "results"
-GRAPH_DIR   = RESULTS_DIR / "graphical_comparisons"
+GRAPH_DIR   = RESULTS_DIR / "plots"
 
 # (json_key, display_name, log_scale)
 METRICS = [
