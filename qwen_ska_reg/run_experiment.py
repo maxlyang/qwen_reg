@@ -25,7 +25,8 @@ from ska_distill.model import save_ska_checkpoint
 def _ensure_dirs(cfg):
     cfg.json_dir.mkdir(parents=True, exist_ok=True)
     cfg.plot_dir.mkdir(parents=True, exist_ok=True)
-    cfg.checkpoints_dir.mkdir(parents=True, exist_ok=True)
+    if cfg.save_checkpoint:
+        cfg.checkpoints_dir.mkdir(parents=True, exist_ok=True)
 
 
 def _result_path(cfg):
