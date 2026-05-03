@@ -70,7 +70,7 @@ def _find_full_attention_indices(model) -> List[int]:
     # Method 1: config.layer_types (explicit list like ["linear", "linear", "linear", "full_attention", ...])
     layer_types = getattr(cfg, 'layer_types', None)
     if layer_types is not None:
-        indices = [i for i, t in enumerate(layer_types) if 'full' in t or 'attention' in t.lower()]
+        indices = [i for i, t in enumerate(layer_types) if t == 'full_attention' or (t.endswith('attention') and 'linear' not in t)]
         if indices:
             return indices
 
