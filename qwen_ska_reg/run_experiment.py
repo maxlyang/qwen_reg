@@ -126,8 +126,11 @@ def main():
                 results["checkpoints"].append(entry)
                 _save_results(result_path, results)
 
+            if cfg.save_checkpoint and step % cfg.save_steps == 0:
+                save_ska_checkpoint(ska_model, str(cfg.checkpoints_dir / "latest"))
+
     if cfg.save_checkpoint:
-        save_ska_checkpoint(ska_model, str(cfg.checkpoints_dir / "final"))
+        save_ska_checkpoint(ska_model, str(cfg.checkpoints_dir / "latest"))
     _save_results(result_path, results)
     print(f"saved results to {result_path}")
 
