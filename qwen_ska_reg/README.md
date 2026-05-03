@@ -20,6 +20,8 @@ It adds:
 
 ## Typical workflow
 
+Warm initialization (SVD over attention weights) is cached at `.runtime/warm_init_cache/r{rank}.pt` after the first run and reused for all subsequent experiments. If the cache is missing, a message is printed and warm init runs once, saving the cache automatically.
+
 Run one experiment:
 
 ```bash

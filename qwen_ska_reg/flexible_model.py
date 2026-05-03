@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import replace
+from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoProcessor, AutoTokenizer
@@ -61,7 +61,7 @@ def build_ska_model_from_base(base_model, cfg: ExperimentConfig) -> SKAModel:
         "sigma_floor": cfg.sigma_floor,
         "power_norm_iters": cfg.power_norm_iters,
     }
-    return SKAModel(base_model, base_cfg, ska_cls=FlexibleSKAModule, ska_kwargs=ska_kwargs)
+    return SKAModel(base_model, base_cfg, ska_cls=FlexibleSKAModule, ska_kwargs=ska_kwargs, skip_warm_init=True)
 
 
 def select_device(cfg: ExperimentConfig) -> torch.device:
@@ -91,7 +91,25 @@ def load_runtime(cfg: ExperimentConfig):
         except Exception:
             processor = None
 
-    ska_model = build_ska_model_from_base(base_model, cfg).to(device)
+    ska_model = build_ska_model_from_base(base_model, cfg)
+
+    _cache_dir = Path(__file__).resolve().parent.parent / ".runtime" / "warm_init_cache"
+    _cache_path = _cache_dir / f"r{cfg.ska_rank}.pt"
+
+    if _cache_path.exists():
+        ska_model.ska_modules.load_state_dict(torch.load(_cache_path, map_location="cpu"))
+    else:
+        print(f"Warm init cache not found at {_cache_path} — running warm init (this will take a while)...")
+        from ska_distill.warm_init import warm_init_ska_from_attention
+        warm_init_ska_from_attention(
+            base_model, ska_model.ska_modules, ska_model.replace_indices,
+            rank=cfg.ska_rank, verbose=True,
+        )
+        _cache_dir.mkdir(parents=True, exist_ok=True)
+        torch.save({k: v.cpu() for k, v in ska_model.ska_modules.state_dict().items()}, _cache_path)
+        print(f"Warm init cache saved to {_cache_path}")
+
+    ska_model = ska_model.to(device)
 
     if cfg.resume:
         ska_state = torch.load(os.path.join(cfg.resume, "ska_weights.pt"), map_location=device)

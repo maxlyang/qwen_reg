@@ -157,7 +157,7 @@ class SKAModel(nn.Module):
       Just runs the model normally (SKA in place of attention).
     """
 
-    def __init__(self, base_model: nn.Module, config, ska_cls=SKAModule, ska_kwargs=None):
+    def __init__(self, base_model: nn.Module, config, ska_cls=SKAModule, ska_kwargs=None, skip_warm_init=False):
         super().__init__()
         self.config = config
         self.base_model = base_model
@@ -207,11 +207,12 @@ class SKAModel(nn.Module):
                 self.frozen_attns[str(idx)] = frozen
 
         # ---- Warm-init SKA from attention weights ----
-        print("Warm-initializing SKA from attention weights...")
-        (__import__("ska_distill.warm_init", fromlist=["warm_init_ska_from_attention"]).warm_init_ska_from_attention)(
-            base_model, self.ska_modules, self.replace_indices,
-            rank=config.ska_rank, verbose=True,
-        )
+        if not skip_warm_init:
+            print("Warm-initializing SKA from attention weights...")
+            (__import__("ska_distill.warm_init", fromlist=["warm_init_ska_from_attention"]).warm_init_ska_from_attention)(
+                base_model, self.ska_modules, self.replace_indices,
+                rank=config.ska_rank, verbose=True,
+            )
 
         # ---- Cast SKA to model dtype ----
         model_dtype = next(base_model.parameters()).dtype
