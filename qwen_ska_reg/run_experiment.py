@@ -63,6 +63,7 @@ def main():
     step = 0
     micro = 0
     running = {"loss": 0.0, "lm": 0.0, "kd": 0.0, "spec": 0.0, "ortho": 0.0, "n": 0}
+    last_health = {}
 
     for batch in data_loader:
         if step >= cfg.max_steps:
@@ -102,9 +103,13 @@ def main():
                 avg_spec = running["spec"] / n
                 avg_ortho = running["ortho"] / n
                 ppl = math.exp(min(avg_lm, 20))
+                cond  = last_health.get("condition_number_mean", float("nan"))
+                sr    = last_health.get("spectral_radius_mean",  float("nan"))
+                ortho_res = last_health.get("ortho_residual_mean", float("nan"))
                 print(
                     f"step {step}/{cfg.max_steps} | loss {avg_loss:.4f} "
-                    f"(lm={avg_lm:.4f} kd={avg_kd:.5f} spec={avg_spec:.5f} ortho={avg_ortho:.5f}) | ppl {ppl:.2f}"
+                    f"(lm={avg_lm:.4f} kd={avg_kd:.5f} spec={avg_spec:.5f} ortho={avg_ortho:.5f}) | ppl {ppl:.2f} "
+                    f"| cond={cond:.2f} sr={sr:.4f} orth={ortho_res:.4f}"
                 )
                 running = {"loss": 0.0, "lm": 0.0, "kd": 0.0, "spec": 0.0, "ortho": 0.0, "n": 0}
 
@@ -119,7 +124,8 @@ def main():
                     "ortho_reg_loss": float(ortho_loss.item()),
                     "ppl": float(math.exp(min(avg_lm, 20))),
                 }
-                entry.update(measure_health_metrics(ska_model, max_matrices=cfg.max_metric_matrices))
+                last_health = measure_health_metrics(ska_model, max_matrices=cfg.max_metric_matrices)
+                entry.update(last_health)
                 results["checkpoints"].append(entry)
                 _save_results(result_path, results)
 
