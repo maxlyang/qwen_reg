@@ -75,7 +75,7 @@ This:
 
 1. loads the pretrained Qwen model
 2. replaces its full-attention layers with SKA
-3. loads warm-initialized SKA weights from `.runtime/warm_init_cache/r{rank}.pt` (built once on first run, reused for all subsequent runs)
+3. initializes SKA weights randomly by default (pass `--init_mode warm` to load from `.runtime/warm_init_cache/r{rank}.pt` instead, built once on first warm run)
 4. applies the selected normalization mode
 5. trains with the selected regularizers
 6. logs internal health metrics every `health_log_steps`

@@ -20,7 +20,7 @@ It adds:
 
 ## Typical workflow
 
-Warm initialization (SVD over attention weights) is cached at `.runtime/warm_init_cache/r{rank}.pt` after the first run and reused for all subsequent experiments. If the cache is missing, a message is printed and warm init runs once, saving the cache automatically.
+SKA weights are randomly initialized by default. Pass `--init_mode warm` to instead load from `.runtime/warm_init_cache/r{rank}.pt` (SVD over Qwen attention weights). The cache is built automatically on the first warm run and reused for all subsequent ones.
 
 Run one experiment:
 
