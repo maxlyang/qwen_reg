@@ -94,34 +94,44 @@ def warm_init_ska_from_attention(
     distill_indices: list,
     rank: int,
     verbose: bool = True,
+    attn_dict: Optional[dict] = None,
 ):
     """
     Initialize SKA module weights from the teacher's attention weights.
-    
+
     Args:
-        teacher_model: The pretrained teacher
+        teacher_model: The pretrained teacher (used for config/dims)
         ska_modules: Dict of SKA modules keyed by layer index string
         distill_indices: Which layers have SKA
         rank: SKA rank
         verbose: Print initialization stats
+        attn_dict: Optional dict {str(idx): attn_module} to use instead of
+                   walking the live model layers (needed when surgery has
+                   already replaced layer.self_attn with SKAAttention)
     """
     d_model, n_heads, head_dim = _get_model_dims(teacher_model)
-    layers = _get_layers(teacher_model)
-    
+    layers = _get_layers(teacher_model) if attn_dict is None else None
+
     # Detect GQA
     cfg = teacher_model.config
     n_kv_heads = getattr(cfg, 'num_key_value_heads', n_heads)
     is_gqa = (n_kv_heads != n_heads)
-    
+
     if verbose:
         print(f"Warm-starting SKA from attention weights:")
         print(f"  d_model={d_model}, n_heads={n_heads}, head_dim={head_dim}")
         print(f"  n_kv_heads={n_kv_heads}, GQA={'yes' if is_gqa else 'no'}")
         print(f"  SKA rank={rank}, target key/query dim={n_heads * rank}")
-    
+
     for idx in distill_indices:
-        layer = layers[idx]
-        attn = _get_attn_module(layer)
+        if attn_dict is not None:
+            attn = attn_dict.get(str(idx))
+            if attn is None:
+                if verbose:
+                    print(f"  Layer {idx}: not found in attn_dict, skipping")
+                continue
+        else:
+            attn = _get_attn_module(layers[idx])
         ska = ska_modules[str(idx)]
         
         # ---- Extract attention weight matrices ----

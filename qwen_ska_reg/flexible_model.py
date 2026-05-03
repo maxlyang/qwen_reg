@@ -104,6 +104,7 @@ def load_runtime(cfg: ExperimentConfig):
         warm_init_ska_from_attention(
             base_model, ska_model.ska_modules, ska_model.replace_indices,
             rank=cfg.ska_rank, verbose=True,
+            attn_dict=dict(ska_model.frozen_attns),
         )
         _cache_dir.mkdir(parents=True, exist_ok=True)
         torch.save({k: v.cpu() for k, v in ska_model.ska_modules.state_dict().items()}, _cache_path)
