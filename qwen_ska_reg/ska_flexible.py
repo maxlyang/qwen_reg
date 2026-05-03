@@ -35,18 +35,18 @@ class FlexibleSKAModule(SKAModule):
     Experiment-owned SKA variant with switchable normalization modes.
 
     Modes:
-      default    current repo behavior with smooth gamma in [gamma_min, gamma_max]
-      none       no operator normalization
-      norm       gamma in [0, gamma_max], divide by max(1, sigma_max)
-      norm_relax gamma in [1, gamma_max], divide by max(1, sigma_max)
+      none   no operator normalization (alpha = 1)
+      std    divide by sigma_max (floor 0.75), no learnable parameter
+      rlax   divide by sigma_max (floor 0.75), learnable gamma in [gamma_min, gamma_max]
     """
 
     def __init__(
         self,
         *args,
-        norm_mode="default",
-        gamma_min=0.3,
+        norm_mode="none",
+        gamma_min=0.25,
         gamma_max=1.0,
+        sigma_floor=0.75,
         power_norm_iters=6,
         **kwargs,
     ):
@@ -54,6 +54,7 @@ class FlexibleSKAModule(SKAModule):
         self.norm_mode = norm_mode
         self.gamma_min = float(gamma_min)
         self.gamma_max = float(gamma_max)
+        self.sigma_floor = float(sigma_floor)
         self.power_norm_iters = int(power_norm_iters)
 
     def _compute_alpha(self, M_flat, L_flat):
@@ -69,17 +70,12 @@ class FlexibleSKAModule(SKAModule):
         if self.norm_mode == "none":
             return torch.ones(n, device=device, dtype=dtype)
 
-        if self.norm_mode == "default":
+        if self.norm_mode == "std":
+            return torch.ones(n, device=device, dtype=dtype) / sigma.clamp_min(self.sigma_floor)
+
+        if self.norm_mode == "rlax":
             gamma = self.gamma_min + (self.gamma_max - self.gamma_min) * torch.sigmoid(self.ssn_gamma)
-            return gamma / sigma.clamp_min(1.0)
-
-        if self.norm_mode == "norm":
-            gamma = self.gamma_max * torch.sigmoid(self.ssn_gamma)
-            return gamma / sigma.clamp_min(1.0)
-
-        if self.norm_mode == "norm_relax":
-            gamma = 1.0 + (self.gamma_max - 1.0) * torch.sigmoid(self.ssn_gamma)
-            return gamma / sigma.clamp_min(1.0)
+            return gamma / sigma.clamp_min(self.sigma_floor)
 
         raise ValueError(f"Unknown norm_mode: {self.norm_mode}")
 

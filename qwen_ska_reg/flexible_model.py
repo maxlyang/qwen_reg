@@ -58,6 +58,7 @@ def build_ska_model_from_base(base_model, cfg: ExperimentConfig) -> SKAModel:
         "norm_mode": cfg.norm_mode,
         "gamma_min": cfg.gamma_min,
         "gamma_max": cfg.gamma_max,
+        "sigma_floor": cfg.sigma_floor,
         "power_norm_iters": cfg.power_norm_iters,
     }
     return SKAModel(base_model, base_cfg, ska_cls=FlexibleSKAModule, ska_kwargs=ska_kwargs)

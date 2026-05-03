@@ -18,9 +18,10 @@ class ExperimentConfig:
     ska_scale: float = 1.5
     ska_backend: str = "auto"
 
-    norm_mode: str = "default"  # default | none | norm | norm_relax
-    gamma_min: float = 0.3
+    norm_mode: str = "none"  # none | std | rlax
+    gamma_min: float = 0.25
     gamma_max: float = 1.0
+    sigma_floor: float = 0.75
     power_norm_iters: int = 6
 
     kd_weight: float = 0.5
@@ -85,9 +86,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--ska_scale", type=float, default=ExperimentConfig.ska_scale)
     p.add_argument("--ska_backend", default=ExperimentConfig.ska_backend)
 
-    p.add_argument("--norm_mode", default=ExperimentConfig.norm_mode, choices=["default", "none", "norm", "norm_relax"])
+    p.add_argument("--norm_mode", default=ExperimentConfig.norm_mode, choices=["none", "std", "rlax"])
     p.add_argument("--gamma_min", type=float, default=ExperimentConfig.gamma_min)
     p.add_argument("--gamma_max", type=float, default=ExperimentConfig.gamma_max)
+    p.add_argument("--sigma_floor", type=float, default=ExperimentConfig.sigma_floor)
     p.add_argument("--power_norm_iters", type=int, default=ExperimentConfig.power_norm_iters)
 
     p.add_argument("--kd_weight", type=float, default=ExperimentConfig.kd_weight)
