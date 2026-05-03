@@ -18,7 +18,7 @@ class ExperimentConfig:
     ska_scale: float = 1.5
     ska_backend: str = "auto"
 
-    init_mode: str = "warm"  # warm | random
+    init_mode: str = "random"  # warm | random
     norm_mode: str = "none"  # none | std | rlax
     gamma_min: float = 0.25
     gamma_max: float = 1.0
