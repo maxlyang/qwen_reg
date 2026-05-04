@@ -3,6 +3,13 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+# Redirect HF cache into the project tree so downloads never land in ~/.cache
+_hf_cache = Path(__file__).resolve().parent.parent / ".runtime" / "hf_cache"
+os.environ.setdefault("HF_HOME", str(_hf_cache))
+os.environ.setdefault("HF_HUB_CACHE", str(_hf_cache / "hub"))
+os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(_hf_cache / "hub"))
+del _hf_cache
+
 import torch
 from transformers import AutoModelForCausalLM, AutoProcessor, AutoTokenizer
 
