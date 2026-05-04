@@ -61,6 +61,8 @@ class SKAFinetuneConfig:
     weight_decay: float = 0.01
     max_grad_norm: float = 1.0
 
+    correct_labels: bool = False  # True = labels=input_ids (correct); False = pre-shifted (legacy)
+
     # --- Infra ---
     output_dir: str = "./ska-finetune-output"
     logging_steps: int = 10

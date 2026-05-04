@@ -52,6 +52,8 @@ class ExperimentConfig:
     health_log_steps: int = 10
     max_metric_matrices: int = 64
 
+    correct_labels: bool = False  # True = labels=input_ids (correct); False = pre-shifted (legacy)
+
     output_dir: str = "./qwen_ska_reg/results"
     run_name: str = "debug_run"
     seed: int = 42
@@ -122,6 +124,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--health_log_steps", type=int, default=ExperimentConfig.health_log_steps)
     p.add_argument("--max_metric_matrices", type=int, default=ExperimentConfig.max_metric_matrices)
 
+    p.add_argument("--correct_labels", action="store_true", default=False)
     p.add_argument("--output_dir", default=ExperimentConfig.output_dir)
     p.add_argument("--run_name", default=ExperimentConfig.run_name)
     p.add_argument("--seed", type=int, default=ExperimentConfig.seed)

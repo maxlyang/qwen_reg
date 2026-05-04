@@ -37,7 +37,7 @@ class TextPackedDataset(IterableDataset):
     Stream from text-only datasets, tokenize, pack into fixed-length sequences.
     Multiple sources with weighted sampling.
     """
-    def __init__(self, sources, tokenizer, max_len, seed=42):
+    def __init__(self, sources, tokenizer, max_len, seed=42, correct_labels=False):
         """
         sources: list of (dataset_name, subset_or_None, weight) tuples
         """
@@ -45,6 +45,7 @@ class TextPackedDataset(IterableDataset):
         self.tokenizer = tokenizer
         self.max_len = max_len
         self.seed = seed
+        self.correct_labels = correct_labels
 
     def __iter__(self):
         from datasets import load_dataset
@@ -90,11 +91,9 @@ class TextPackedDataset(IterableDataset):
             while len(buffer) >= self.max_len + 1:
                 chunk = buffer[:self.max_len + 1]
                 buffer = buffer[self.max_len:]
-                yield {
-                    "type": "text",
-                    "input_ids": torch.tensor(chunk[:-1], dtype=torch.long),
-                    "labels": torch.tensor(chunk[1:], dtype=torch.long),
-                }
+                input_ids = torch.tensor(chunk[:-1], dtype=torch.long)
+                labels = input_ids.clone() if self.correct_labels else torch.tensor(chunk[1:], dtype=torch.long)
+                yield {"type": "text", "input_ids": input_ids, "labels": labels}
 
 
 # ============================================================================
@@ -550,8 +549,10 @@ def build_data_pipeline(config, tokenizer, processor=None):
     if config.code_weight > 0:
         text_sources.append((config.code_name, config.code_subset, config.code_weight))
 
-    text_ds = TextPackedDataset(text_sources, tokenizer, config.max_seq_len, config.seed) \
-              if text_sources else None
+    text_ds = TextPackedDataset(
+        text_sources, tokenizer, config.max_seq_len, config.seed,
+        correct_labels=getattr(config, "correct_labels", False),
+    ) if text_sources else None
 
     # ---- Multimodal sources ----
     mm_ds = None
