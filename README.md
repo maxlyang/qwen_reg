@@ -1,126 +1,144 @@
-# Qwen + SKA Repo
+# Qwen + SKA Regularization Experiments
 
-This repo has two layers:
+## Handoff status (for Max)
 
-- `ska_distill/`: the core pure Qwen+SKA implementation
-- `qwen_ska_reg/`: the research harness for running one regularized experiment at a time
+**What is working:**
+- Full experiment pipeline runs end-to-end on the GPU cluster
+- Grapher (`display.py`) produces per-run and multi-run comparison plots
+- Several experiments have already been run and results are committed under `qwen_ska_reg/results/`
 
-If your goal is to study normalization and regularization variants while keeping the current pure-SKA Qwen integration, the folder you should use is:
+**Caveat on existing results:**
+Some earlier runs used warm SVD initialization (`--init_mode warm`). In particular, the `ortho_srip` result shows very low ortho residual partly because of this. All new experiments should use the default random initialization (no flag needed — random is the default). This keeps conditions consistent across runs.
 
-```bash
-python3 -m qwen_ska_reg.run_experiment
+**What we need next:**
+Consistent experiments across all regularizer variants, with random initialization, at longer training steps (current runs are 200 steps; we need significantly more to see meaningful divergence between regularizers).
+
+**GPU capacity:**
+We have manually confirmed we can run **two experiments in parallel** at most on this cluster. Do not launch more than two `run_experiment.py` processes at once.
+
+**To-do — wikitext evaluation:**
+Our loss is currently computed per-batch during training (not a held-out benchmark). The PI is evaluating against the **wikitext benchmark**, which is withheld. Once we have longer runs going, we should add a wikitext evaluation pass so our numbers are comparable to what the PI is looking at.
+
+---
+
+## Repo layout
+
+```
+ska_distill/        core Qwen+SKA implementation (model, data pipeline, SKA operator)
+qwen_ska_reg/       research harness: regularizers, metrics, experiment runner, grapher
 ```
 
-## Core repo files
+The entry point for all experiments is `qwen_ska_reg/run_experiment.py`. You should not need to touch `ska_distill/` for regularization experiments.
 
-These are the base implementation files reused by the experiment harness:
+---
 
-- `ska_distill/model.py`: replaces Qwen full-attention layers with SKA modules
-- `ska_distill/ska.py`: core SKA operator implementation
-- `ska_implicit.py`: implicit backward pass used underneath SKA
-- `ska_distill/warm_init.py`: initializes SKA from Qwen attention weights
-- `ska_distill/data.py`: data pipeline
+## Running an experiment
 
-These files remain the source of truth for how the model is built and trained.
-
-## Research harness
-
-The new `qwen_ska_reg/` folder adds:
-
-- `flexible_model.py`: builds the experiment model and swaps in flexible SKA normalization
-- `regularizers.py`: distance-to-1, sigma-max, soft-ortho, and SRIP penalties
-- `metrics.py`: internal health metric extraction
-- `run_experiment.py`: runs one experiment and logs metrics to JSON
-- `display.py`: plots one result JSON
-- `config.py`: experiment config
-- `smoke_test.py`: CPU-only validation checks
-
-## Typical workflow
-
-### 1. Set up environment
-
-Install at least:
-
-```bash
-pip install torch transformers datasets accelerate sentencepiece safetensors pillow matplotlib triton wandb deepspeed
-```
-
-If you will run on a cluster, set a persistent Hugging Face cache:
-
-```bash
-export HF_HOME=/path/to/hf_cache
-export TRANSFORMERS_CACHE=$HF_HOME
-huggingface-cli login
-```
-
-### 2. Run one experiment
-
-Example:
+### Standard run
 
 ```bash
 python3 -m qwen_ska_reg.run_experiment \
-  --run_name norm_dist1 \
-  --norm_mode norm \
-  --spec_reg dist1 \
-  --spec_lambda 0.01 \
-  --ortho_reg soft \
-  --ortho_lambda 0.01 \
+  --run_name baseline \
   --mm_weight 0 \
-  --max_steps 20000
+  --max_steps 2000 \
+  --seed 42
 ```
 
-By default no SKA checkpoint is written (saves ~500 MB per run). Pass `--save_checkpoint` to write `results/checkpoints/<run_name>/final/ska_weights.pt`.
+- `--mm_weight 0` disables the multimodal data stream (text-only; faster and sufficient for regularizer comparison)
+- `--seed` controls both data shuffling and weight initialization
+- Results are written to `qwen_ska_reg/results/json/<run_name>.json`
+- Do **not** pass `--init_mode warm` — random initialization is the default and what we want
 
-This:
+### Changing regularizers
 
-1. loads the pretrained Qwen model
-2. replaces its full-attention layers with SKA
-3. initializes SKA weights randomly by default (pass `--init_mode warm` to load from `.runtime/warm_init_cache/r{rank}.pt` instead, built once on first warm run)
-4. applies the selected normalization mode
-5. trains with the selected regularizers
-6. logs internal health metrics every `health_log_steps`
-
-### 3. Inspect results
-
-Each run writes one JSON file under:
-
-```text
-qwen_ska_reg/results/json/
-```
-
-Plot it with:
+Spectral regularizer (distance-to-1 or sigma-max):
 
 ```bash
-python3 -m qwen_ska_reg.display qwen_ska_reg/results/json/norm_dist1.json
+python3 -m qwen_ska_reg.run_experiment \
+  --run_name dist1_s42 \
+  --spec_reg dist1 \
+  --spec_lambda 0.01 \
+  --seed 42 \
+  --mm_weight 0 \
+  --max_steps 2000
 ```
 
-Plots are written under:
+Orthogonality regularizer (soft or SRIP):
 
-```text
-qwen_ska_reg/results/plots/
+```bash
+python3 -m qwen_ska_reg.run_experiment \
+  --run_name ortho_srip_s42 \
+  --ortho_reg srip \
+  --ortho_lambda 0.01 \
+  --seed 42 \
+  --mm_weight 0 \
+  --max_steps 2000
 ```
 
-## CPU smoke tests
+You can combine both regularizers in one run if needed. Available values:
+- `--spec_reg`: `off`, `dist1`, `sigmax`
+- `--ortho_reg`: `off`, `soft`, `srip`
+- `--norm_mode`: `none`, `std`, `rlax`
 
-Before going to remote GPU, you can validate the experiment layer locally:
+### Running two in parallel
+
+Open two terminals and launch one experiment in each. Example:
+
+```bash
+# terminal 1
+python3 -m qwen_ska_reg.run_experiment --run_name baseline_s42 --seed 42 --mm_weight 0 --max_steps 2000
+
+# terminal 2
+python3 -m qwen_ska_reg.run_experiment --run_name dist1_s42 --spec_reg dist1 --spec_lambda 0.01 --seed 42 --mm_weight 0 --max_steps 2000
+```
+
+---
+
+## Checkpointing
+
+By default, **no checkpoint is written** (saves ~500 MB per run). To save weights:
+
+```bash
+python3 -m qwen_ska_reg.run_experiment \
+  --run_name my_run \
+  --save_checkpoint \
+  --save_steps 500 \
+  --max_steps 2000 \
+  --mm_weight 0
+```
+
+How it works:
+- Every `--save_steps` steps, the SKA weights are written to `results/checkpoints/<run_name>/latest/`
+- At the end of training, the same `latest/` directory is overwritten with the final weights
+- There is only ever **one** saved state per run (not one per checkpoint step) — `latest/` is always overwritten
+- To resume from a checkpoint: `--resume results/checkpoints/<run_name>/latest`
+
+---
+
+## Plotting results
+
+Single run:
+
+```bash
+python3 -m qwen_ska_reg.display baseline_s42
+```
+
+Multi-run comparison (up to ~5 runs is readable):
+
+```bash
+python3 -m qwen_ska_reg.display baseline_s42 dist1_s42 ortho_srip_s42
+```
+
+Plots are written to `qwen_ska_reg/results/plots/`. The grapher tracks: loss, perplexity, Gram condition number, spectral radius, and key ortho residual.
+
+---
+
+## Smoke test (CPU, no model download)
+
+Before running on the cluster, you can validate the harness locally:
 
 ```bash
 python3 -m qwen_ska_reg.smoke_test
 ```
 
-This checks:
-
-- config parsing
-- flexible SKA model construction on a tiny fake transformer
-- regularizer computation
-- internal metric extraction
-- result JSON handling
-- plot generation
-
-It does not train Qwen or hit Hugging Face.
-
-## Notes
-
-- The repo is still Qwen3.5-9B-centric.
-- For repeated cluster runs, the base Hugging Face model should come from cache after the first load.
-- `qwen_ska_reg/` is intentionally modular and mostly independent so regularization experiments do not require turning the base implementation into experiment code.
+This does not load Qwen or touch Hugging Face.
