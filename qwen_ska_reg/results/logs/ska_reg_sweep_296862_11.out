@@ -1,0 +1,223 @@
+[setup] cwd=/projects/m000151/arjo/qwen-ska-reg  python=/projects/m000151/arjo/qwen-ska-reg/.venv/bin/python  conda env=  HF_HOME=/projects/m000151/arjo/qwen-ska-reg/.runtime/hf_cache
+[task 11/14] cell = dist1_o-srip
+    norm_mode = none
+    spec_reg  = dist1 (λ=0.01)
+    ortho_reg = srip (λ=1.0)
+    node      = n10
+    start     = 2026-05-04T05:52:50-07:00
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB, 81106 MiB
+Model: Qwen3_5ForCausalLM
+  32 layers, d_model=4096, n_heads=16, head_dim=256
+  Full-attention layers: [3, 7, 11, 15, 19, 23, 27, 31]
+  Replacing 8/32 layers with SKA
+  Train mode: ska_and_norms
+
+Parameter summary:
+  Total:          9,289,347,600 (9.29B)
+  SKA:            335,544,336 (335.5M)
+  Frozen attn:    469,766,144 (469.8M) [for KD, not trained]
+  Trainable:      335,813,648 (335.8M, 3.6%)
+init_mode=random: using randomly initialized SKA weights (seed=42)
+step 10/2000 | loss 3.9305 (lm=3.7870 kd=0.24482 spec=0.01684 ortho=0.00417) | ppl 44.13 | cond=nan sr=nan orth=nan
+step 20/2000 | loss 5.0586 (lm=4.8903 kd=0.26514 spec=0.02495 ortho=0.01085) | ppl 132.99 | cond=5959.89 sr=1.5727 orth=0.0165
+step 30/2000 | loss 5.0213 (lm=4.8272 kd=0.29492 spec=0.02663 ortho=0.02002) | ppl 124.86 | cond=6373.59 sr=2.2816 orth=0.0404
+step 40/2000 | loss 5.6808 (lm=5.4422 kd=0.36914 spec=0.02521 ortho=0.02879) | ppl 230.96 | cond=6181.07 sr=1.9367 orth=0.0601
+step 50/2000 | loss 6.1556 (lm=5.9139 kd=0.35547 spec=0.02774 ortho=0.03628) | ppl 370.14 | cond=6381.44 sr=1.6694 orth=0.0787
+step 60/2000 | loss 6.2986 (lm=5.9866 kd=0.48555 spec=0.02820 ortho=0.04106) | ppl 398.05 | cond=5463.69 sr=1.7891 orth=0.0955
+step 70/2000 | loss 6.1821 (lm=5.8282 kd=0.55781 spec=0.02987 ortho=0.04509) | ppl 339.76 | cond=6622.09 sr=2.0576 orth=0.1108
+step 80/2000 | loss 6.1753 (lm=5.8107 kd=0.56855 spec=0.03106 ortho=0.04930) | ppl 333.85 | cond=5451.58 sr=1.8141 orth=0.1251
+step 90/2000 | loss 5.7634 (lm=5.3981 kd=0.56230 spec=0.03086 ortho=0.05326) | ppl 221.00 | cond=6472.53 sr=1.9751 orth=0.1383
+step 100/2000 | loss 5.4197 (lm=5.0420 kd=0.58555 spec=0.02848 ortho=0.05652) | ppl 154.78 | cond=6365.01 sr=1.9174 orth=0.1501
+step 110/2000 | loss 6.3899 (lm=5.9779 kd=0.64297 spec=0.03137 ortho=0.05918) | ppl 394.61 | cond=5444.10 sr=1.8445 orth=0.1611
+step 120/2000 | loss 6.5832 (lm=6.1227 kd=0.73125 spec=0.03287 ortho=0.06198) | ppl 456.09 | cond=6109.05 sr=1.9434 orth=0.1722
+step 130/2000 | loss 6.3608 (lm=5.8834 kd=0.76133 spec=0.03178 ortho=0.06490) | ppl 359.04 | cond=6555.06 sr=1.9625 orth=0.1830
+step 140/2000 | loss 6.1480 (lm=5.6244 kd=0.84727 spec=0.03240 ortho=0.06757) | ppl 277.10 | cond=6128.12 sr=1.8325 orth=0.1934
+step 150/2000 | loss 6.2746 (lm=5.7907 kd=0.76289 spec=0.03202 ortho=0.07048) | ppl 327.24 | cond=6282.05 sr=1.9524 orth=0.2035
+step 160/2000 | loss 6.1266 (lm=5.5818 kd=0.87852 spec=0.03195 ortho=0.07368) | ppl 265.54 | cond=5842.97 sr=1.9131 orth=0.2135
+step 170/2000 | loss 6.3028 (lm=5.7850 kd=0.81875 spec=0.03222 ortho=0.07614) | ppl 325.39 | cond=5968.40 sr=2.0010 orth=0.2231
+step 180/2000 | loss 6.4185 (lm=5.8219 kd=0.97109 spec=0.03296 ortho=0.07810) | ppl 337.62 | cond=5237.62 sr=1.9929 orth=0.2323
+step 190/2000 | loss 6.6862 (lm=6.0768 kd=0.99102 spec=0.03382 ortho=0.07999) | ppl 435.65 | cond=5521.74 sr=1.9010 orth=0.2413
+step 200/2000 | loss 6.1630 (lm=5.5428 kd=1.00820 spec=0.03409 ortho=0.08199) | ppl 255.40 | cond=5470.96 sr=1.9712 orth=0.2498
+step 210/2000 | loss 6.0575 (lm=5.4437 kd=0.99102 spec=0.03424 ortho=0.08397) | ppl 231.30 | cond=6012.75 sr=1.9894 orth=0.2582
+step 220/2000 | loss 6.3420 (lm=5.6909 kd=1.06133 spec=0.03425 ortho=0.08621) | ppl 296.15 | cond=6054.39 sr=1.9210 orth=0.2667
+step 230/2000 | loss 7.0088 (lm=6.3113 kd=1.14922 spec=0.03453 ortho=0.08836) | ppl 550.75 | cond=6105.80 sr=2.1630 orth=0.2755
+step 240/2000 | loss 6.6111 (lm=5.9113 kd=1.14961 spec=0.03486 ortho=0.09013) | ppl 369.19 | cond=6391.81 sr=1.9860 orth=0.2839
+step 250/2000 | loss 6.4938 (lm=5.7884 kd=1.15859 spec=0.03428 ortho=0.09180) | ppl 326.49 | cond=5926.81 sr=1.8910 orth=0.2922
+step 260/2000 | loss 6.8107 (lm=6.0954 kd=1.17813 spec=0.03288 ortho=0.09336) | ppl 443.81 | cond=5491.91 sr=2.0345 orth=0.3005
+step 270/2000 | loss 6.4532 (lm=5.5853 kd=1.47812 spec=0.03396 ortho=0.09485) | ppl 266.49 | cond=5297.22 sr=1.9391 orth=0.3085
+step 280/2000 | loss 6.5182 (lm=5.8774 kd=1.02070 spec=0.03415 ortho=0.09638) | ppl 356.87 | cond=6929.33 sr=2.1034 orth=0.3163
+step 290/2000 | loss 6.6132 (lm=5.7970 kd=1.36602 spec=0.03500 ortho=0.09822) | ppl 329.30 | cond=5631.48 sr=2.0417 orth=0.3240
+step 300/2000 | loss 6.8356 (lm=6.0659 kd=1.27500 spec=0.03232 ortho=0.09991) | ppl 430.90 | cond=6188.84 sr=1.9752 orth=0.3315
+step 310/2000 | loss 6.6144 (lm=5.8069 kd=1.34375 spec=0.03429 ortho=0.10141) | ppl 332.58 | cond=5439.13 sr=1.9127 orth=0.3391
+step 320/2000 | loss 7.3215 (lm=6.5437 kd=1.27812 spec=0.03586 ortho=0.10292) | ppl 694.85 | cond=6147.43 sr=2.0525 orth=0.3466
+step 330/2000 | loss 6.6512 (lm=5.8897 kd=1.24609 spec=0.03383 ortho=0.10464) | ppl 361.28 | cond=5753.56 sr=2.0056 orth=0.3542
+step 340/2000 | loss 6.6497 (lm=5.7915 kd=1.43281 spec=0.03562 ortho=0.10620) | ppl 327.51 | cond=6221.53 sr=1.9935 orth=0.3616
+step 350/2000 | loss 7.0521 (lm=6.2070 kd=1.40859 spec=0.03310 ortho=0.10766) | ppl 496.21 | cond=6100.72 sr=2.0524 orth=0.3688
+step 360/2000 | loss 6.3400 (lm=5.4566 kd=1.48047 spec=0.03410 ortho=0.10913) | ppl 234.29 | cond=5337.34 sr=2.0006 orth=0.3758
+step 370/2000 | loss 6.7798 (lm=5.8954 kd=1.47969 spec=0.03417 ortho=0.11043) | ppl 363.35 | cond=5711.26 sr=2.0311 orth=0.3828
+step 380/2000 | loss 6.1458 (lm=5.2230 kd=1.55313 spec=0.03454 ortho=0.11168) | ppl 185.48 | cond=6112.43 sr=2.0606 orth=0.3896
+step 390/2000 | loss 6.5795 (lm=5.6582 kd=1.54297 spec=0.03676 ortho=0.11300) | ppl 286.65 | cond=5829.84 sr=2.1069 orth=0.3964
+step 400/2000 | loss 6.5578 (lm=5.6926 kd=1.43437 spec=0.03363 ortho=0.11440) | ppl 296.65 | cond=5726.81 sr=2.0634 orth=0.4029
+step 410/2000 | loss 6.5763 (lm=5.6609 kd=1.53125 spec=0.03409 ortho=0.11572) | ppl 287.41 | cond=5879.68 sr=1.9656 orth=0.4094
+step 420/2000 | loss 6.7808 (lm=5.7818 kd=1.69609 spec=0.03413 ortho=0.11687) | ppl 324.34 | cond=5776.87 sr=2.0162 orth=0.4157
+step 430/2000 | loss 6.6991 (lm=5.7276 kd=1.63984 spec=0.03349 ortho=0.11813) | ppl 307.22 | cond=6907.17 sr=2.0488 orth=0.4219
+step 440/2000 | loss 6.6039 (lm=5.7400 kd=1.42344 spec=0.03281 ortho=0.11940) | ppl 311.07 | cond=5441.63 sr=1.9588 orth=0.4282
+step 450/2000 | loss 6.3644 (lm=5.3552 kd=1.70703 spec=0.03524 ortho=0.12045) | ppl 211.71 | cond=5691.14 sr=1.9783 orth=0.4343
+step 460/2000 | loss 6.7704 (lm=5.8251 kd=1.57656 spec=0.03572 ortho=0.12129) | ppl 338.70 | cond=5920.56 sr=2.0219 orth=0.4400
+step 470/2000 | loss 7.3429 (lm=6.3565 kd=1.66328 spec=0.03246 ortho=0.12229) | ppl 576.24 | cond=5306.83 sr=1.9402 orth=0.4456
+step 480/2000 | loss 6.6241 (lm=5.6154 kd=1.70625 spec=0.03246 ortho=0.12318) | ppl 274.62 | cond=5531.30 sr=2.0219 orth=0.4511
+step 490/2000 | loss 6.4777 (lm=5.5556 kd=1.52734 spec=0.03441 ortho=0.12396) | ppl 258.69 | cond=5426.32 sr=1.9066 orth=0.4565
+step 500/2000 | loss 6.9783 (lm=6.0822 kd=1.47656 spec=0.03289 ortho=0.12497) | ppl 437.98 | cond=5768.73 sr=2.0864 orth=0.4619
+step 510/2000 | loss 6.3064 (lm=5.3679 kd=1.55859 spec=0.03310 ortho=0.12603) | ppl 214.42 | cond=5121.62 sr=1.9444 orth=0.4673
+step 520/2000 | loss 6.5253 (lm=5.5984 kd=1.53438 spec=0.03284 ortho=0.12686) | ppl 269.99 | cond=5857.74 sr=2.0301 orth=0.4723
+step 530/2000 | loss 6.1443 (lm=5.1269 kd=1.71016 spec=0.03463 ortho=0.12769) | ppl 168.49 | cond=5542.56 sr=1.9517 orth=0.4774
+step 540/2000 | loss 6.4563 (lm=5.5169 kd=1.55391 spec=0.03370 ortho=0.12871) | ppl 248.87 | cond=6851.00 sr=2.0710 orth=0.4824
+step 550/2000 | loss 6.5986 (lm=5.5230 kd=1.82656 spec=0.03263 ortho=0.12961) | ppl 250.39 | cond=5526.24 sr=2.0272 orth=0.4874
+step 560/2000 | loss 6.6933 (lm=5.6871 kd=1.68828 spec=0.03179 ortho=0.13024) | ppl 295.04 | cond=6008.66 sr=2.0758 orth=0.4922
+step 570/2000 | loss 6.3932 (lm=5.4237 kd=1.61406 spec=0.03141 ortho=0.13098) | ppl 226.72 | cond=5411.65 sr=1.9833 orth=0.4966
+step 580/2000 | loss 6.2438 (lm=5.2561 kd=1.64766 spec=0.03217 ortho=0.13172) | ppl 191.74 | cond=5970.49 sr=1.9606 orth=0.5010
+step 590/2000 | loss 5.9398 (lm=4.9503 kd=1.64844 spec=0.03293 ortho=0.13236) | ppl 141.22 | cond=5333.49 sr=1.9376 orth=0.5054
+step 600/2000 | loss 6.0122 (lm=5.0312 kd=1.63125 spec=0.03242 ortho=0.13301) | ppl 153.11 | cond=5213.12 sr=1.9937 orth=0.5098
+step 610/2000 | loss 6.1655 (lm=5.1167 kd=1.76719 spec=0.03134 ortho=0.13380) | ppl 166.79 | cond=5492.57 sr=1.9632 orth=0.5140
+step 620/2000 | loss 6.4957 (lm=5.5211 kd=1.61484 spec=0.03278 ortho=0.13442) | ppl 249.91 | cond=5075.35 sr=2.0373 orth=0.5181
+step 630/2000 | loss 6.3453 (lm=5.3857 kd=1.58672 spec=0.03118 ortho=0.13510) | ppl 218.26 | cond=5172.60 sr=1.9620 orth=0.5218
+step 640/2000 | loss 5.9832 (lm=4.9437 kd=1.74609 spec=0.03081 ortho=0.13565) | ppl 140.29 | cond=5492.36 sr=2.0151 orth=0.5256
+step 650/2000 | loss 5.9249 (lm=4.9112 kd=1.69531 spec=0.02983 ortho=0.13619) | ppl 135.80 | cond=5262.27 sr=1.9577 orth=0.5293
+step 660/2000 | loss 6.2721 (lm=5.2460 kd=1.71953 spec=0.02980 ortho=0.13656) | ppl 189.80 | cond=5282.74 sr=1.9228 orth=0.5329
+step 670/2000 | loss 6.3672 (lm=5.4844 kd=1.42891 spec=0.03147 ortho=0.13692) | ppl 240.90 | cond=5197.13 sr=1.9096 orth=0.5364
+step 680/2000 | loss 6.1811 (lm=5.2508 kd=1.52578 spec=0.03012 ortho=0.13736) | ppl 190.71 | cond=5287.22 sr=1.9764 orth=0.5398
+step 690/2000 | loss 6.2643 (lm=5.2845 kd=1.62578 spec=0.02918 ortho=0.13777) | ppl 197.25 | cond=4989.41 sr=1.8524 orth=0.5431
+step 700/2000 | loss 6.3594 (lm=5.3713 kd=1.63984 spec=0.02997 ortho=0.13820) | ppl 215.15 | cond=5838.26 sr=1.9392 orth=0.5463
+step 710/2000 | loss 5.6944 (lm=4.7482 kd=1.55547 spec=0.02986 ortho=0.13856) | ppl 115.38 | cond=5559.62 sr=1.9325 orth=0.5492
+step 720/2000 | loss 6.1054 (lm=5.1213 kd=1.63359 spec=0.02852 ortho=0.13884) | ppl 167.55 | cond=5726.73 sr=2.0860 orth=0.5520
+step 730/2000 | loss 6.4259 (lm=5.5243 kd=1.46406 spec=0.03034 ortho=0.13919) | ppl 250.72 | cond=4842.70 sr=1.8958 orth=0.5546
+step 740/2000 | loss 5.7636 (lm=4.8043 kd=1.58125 spec=0.02930 ortho=0.13940) | ppl 122.03 | cond=5300.11 sr=1.9194 orth=0.5571
+step 750/2000 | loss 6.2365 (lm=5.3375 kd=1.46172 spec=0.02847 ortho=0.13967) | ppl 207.99 | cond=5152.54 sr=2.0204 orth=0.5597
+step 760/2000 | loss 6.1422 (lm=5.2221 kd=1.50078 spec=0.02967 ortho=0.14008) | ppl 185.32 | cond=5089.33 sr=1.8830 orth=0.5623
+step 770/2000 | loss 5.6854 (lm=4.7464 kd=1.54062 spec=0.02832 ortho=0.14033) | ppl 115.17 | cond=5262.23 sr=1.9249 orth=0.5648
+step 780/2000 | loss 5.9957 (lm=5.0826 kd=1.48672 spec=0.02920 ortho=0.14050) | ppl 161.20 | cond=5186.37 sr=1.9825 orth=0.5670
+step 790/2000 | loss 5.6736 (lm=4.7802 kd=1.44844 spec=0.02855 ortho=0.14064) | ppl 119.12 | cond=5135.57 sr=2.0182 orth=0.5693
+step 800/2000 | loss 5.6077 (lm=4.7384 kd=1.40000 spec=0.02864 ortho=0.14064) | ppl 114.25 | cond=5382.16 sr=2.0115 orth=0.5715
+step 810/2000 | loss 5.6295 (lm=4.7464 kd=1.43125 spec=0.02691 ortho=0.14065) | ppl 115.16 | cond=5312.91 sr=1.8768 orth=0.5734
+step 820/2000 | loss 5.7942 (lm=4.9097 kd=1.43281 spec=0.02751 ortho=0.14059) | ppl 135.60 | cond=4869.59 sr=1.8814 orth=0.5753
+step 830/2000 | loss 5.8625 (lm=4.9984 kd=1.39297 spec=0.02683 ortho=0.14071) | ppl 148.18 | cond=5113.49 sr=1.8591 orth=0.5771
+step 840/2000 | loss 5.8193 (lm=4.9458 kd=1.41016 spec=0.02767 ortho=0.14076) | ppl 140.58 | cond=5239.03 sr=1.9277 orth=0.5789
+step 850/2000 | loss 5.5036 (lm=4.6210 kd=1.43047 spec=0.02668 ortho=0.14070) | ppl 101.59 | cond=5328.61 sr=1.8469 orth=0.5806
+step 860/2000 | loss 5.3302 (lm=4.5185 kd=1.29062 spec=0.02572 ortho=0.14063) | ppl 91.70 | cond=5060.01 sr=1.8186 orth=0.5821
+step 870/2000 | loss 5.8122 (lm=5.0010 kd=1.28672 spec=0.02731 ortho=0.14054) | ppl 148.56 | cond=5075.93 sr=1.8965 orth=0.5836
+step 880/2000 | loss 5.3615 (lm=4.5190 kd=1.34844 spec=0.02788 ortho=0.14041) | ppl 91.75 | cond=4987.56 sr=1.7713 orth=0.5851
+step 890/2000 | loss 5.5060 (lm=4.6972 kd=1.28594 spec=0.02561 ortho=0.14021) | ppl 109.64 | cond=5231.77 sr=1.8229 orth=0.5863
+step 900/2000 | loss 5.4037 (lm=4.6496 kd=1.17734 spec=0.02542 ortho=0.14010) | ppl 104.54 | cond=5050.57 sr=1.8775 orth=0.5874
+step 910/2000 | loss 5.4377 (lm=4.6021 kd=1.33906 spec=0.02589 ortho=0.14018) | ppl 99.69 | cond=5228.70 sr=1.9293 orth=0.5886
+step 920/2000 | loss 5.4384 (lm=4.6275 kd=1.29141 spec=0.02496 ortho=0.14020) | ppl 102.26 | cond=4840.78 sr=1.8511 orth=0.5899
+step 930/2000 | loss 5.2466 (lm=4.5126 kd=1.13750 spec=0.02523 ortho=0.14004) | ppl 91.16 | cond=4975.49 sr=1.8239 orth=0.5910
+step 940/2000 | loss 5.6412 (lm=4.8723 kd=1.20938 spec=0.02426 ortho=0.13986) | ppl 130.63 | cond=5097.25 sr=1.8280 orth=0.5920
+step 950/2000 | loss 5.1342 (lm=4.3538 kd=1.23125 spec=0.02512 ortho=0.13970) | ppl 77.77 | cond=5158.61 sr=1.7731 orth=0.5929
+step 960/2000 | loss 5.0783 (lm=4.3535 kd=1.11797 spec=0.02629 ortho=0.13954) | ppl 77.75 | cond=4946.24 sr=1.8372 orth=0.5938
+step 970/2000 | loss 5.3560 (lm=4.6443 kd=1.09648 spec=0.02407 ortho=0.13946) | ppl 103.99 | cond=5193.95 sr=1.9360 orth=0.5946
+step 980/2000 | loss 5.2387 (lm=4.4969 kd=1.15547 spec=0.02474 ortho=0.13937) | ppl 89.74 | cond=4325.33 sr=1.8466 orth=0.5954
+step 990/2000 | loss 5.1311 (lm=4.3904 kd=1.15312 spec=0.02502 ortho=0.13912) | ppl 80.67 | cond=5136.69 sr=1.7793 orth=0.5962
+step 1000/2000 | loss 4.9779 (lm=4.2878 kd=1.05273 spec=0.02466 ortho=0.13903) | ppl 72.81 | cond=4854.66 sr=1.8241 orth=0.5969
+step 1010/2000 | loss 5.1088 (lm=4.4042 kd=1.08125 spec=0.02508 ortho=0.13889) | ppl 81.80 | cond=4439.56 sr=1.8542 orth=0.5976
+step 1020/2000 | loss 4.9815 (lm=4.2881 kd=1.06133 spec=0.02408 ortho=0.13862) | ppl 72.83 | cond=5055.00 sr=1.8582 orth=0.5982
+step 1030/2000 | loss 5.1364 (lm=4.4396 kd=1.06797 spec=0.02418 ortho=0.13857) | ppl 84.74 | cond=4583.45 sr=1.9688 orth=0.5988
+step 1040/2000 | loss 5.0087 (lm=4.2857 kd=1.12227 spec=0.02343 ortho=0.13838) | ppl 72.66 | cond=5164.88 sr=1.8838 orth=0.5993
+step 1050/2000 | loss 4.9572 (lm=4.2742 kd=1.04141 spec=0.02410 ortho=0.13815) | ppl 71.82 | cond=4962.06 sr=1.7901 orth=0.5998
+step 1060/2000 | loss 4.9607 (lm=4.2721 kd=1.05508 spec=0.02313 ortho=0.13796) | ppl 71.67 | cond=5102.88 sr=1.8360 orth=0.6002
+step 1070/2000 | loss 4.7611 (lm=4.0738 kd=1.05273 spec=0.02313 ortho=0.13773) | ppl 58.78 | cond=5253.81 sr=1.9044 orth=0.6006
+step 1080/2000 | loss 5.0636 (lm=4.3786 kd=1.04883 spec=0.02313 ortho=0.13741) | ppl 79.73 | cond=5449.66 sr=1.7476 orth=0.6010
+step 1090/2000 | loss 5.0726 (lm=4.4124 kd=0.99883 spec=0.02361 ortho=0.13719) | ppl 82.46 | cond=5154.69 sr=1.8254 orth=0.6013
+step 1100/2000 | loss 5.2001 (lm=4.5313 kd=1.01875 spec=0.02246 ortho=0.13691) | ppl 92.88 | cond=4903.37 sr=1.8290 orth=0.6016
+step 1110/2000 | loss 4.8830 (lm=4.2190 kd=1.00820 spec=0.02325 ortho=0.13662) | ppl 67.97 | cond=4961.80 sr=1.8351 orth=0.6018
+step 1120/2000 | loss 4.3365 (lm=3.6965 kd=0.96055 spec=0.02334 ortho=0.13644) | ppl 40.31 | cond=4888.42 sr=1.6833 orth=0.6020
+step 1130/2000 | loss 4.5527 (lm=3.9179 kd=0.95039 spec=0.02344 ortho=0.13620) | ppl 50.29 | cond=4591.32 sr=1.7618 orth=0.6022
+step 1140/2000 | loss 4.7503 (lm=4.1112 kd=0.95781 spec=0.02433 ortho=0.13592) | ppl 61.02 | cond=5069.87 sr=1.6991 orth=0.6024
+step 1150/2000 | loss 4.8717 (lm=4.2545 kd=0.91875 spec=0.02219 ortho=0.13563) | ppl 70.42 | cond=5291.63 sr=1.7693 orth=0.6026
+step 1160/2000 | loss 4.6430 (lm=4.0151 kd=0.93984 spec=0.02264 ortho=0.13535) | ppl 55.43 | cond=4954.47 sr=1.8076 orth=0.6027
+step 1170/2000 | loss 4.7742 (lm=4.1550 kd=0.92344 spec=0.02244 ortho=0.13506) | ppl 63.75 | cond=4947.42 sr=1.8125 orth=0.6028
+step 1180/2000 | loss 4.8261 (lm=4.2217 kd=0.89414 spec=0.02250 ortho=0.13475) | ppl 68.15 | cond=5225.93 sr=1.7514 orth=0.6028
+step 1190/2000 | loss 4.8682 (lm=4.2725 kd=0.87969 spec=0.02143 ortho=0.13446) | ppl 71.70 | cond=5032.32 sr=1.7429 orth=0.6028
+step 1200/2000 | loss 4.6467 (lm=4.0434 kd=0.89727 spec=0.02047 ortho=0.13424) | ppl 57.02 | cond=5133.09 sr=1.6885 orth=0.6028
+step 1210/2000 | loss 4.8890 (lm=4.3003 kd=0.86406 spec=0.02277 ortho=0.13395) | ppl 73.72 | cond=4346.92 sr=1.7078 orth=0.6028
+step 1220/2000 | loss 4.5773 (lm=4.0036 kd=0.83437 spec=0.02279 ortho=0.13369) | ppl 54.80 | cond=5324.91 sr=1.8367 orth=0.6029
+step 1230/2000 | loss 4.7622 (lm=4.1904 kd=0.83281 spec=0.02198 ortho=0.13346) | ppl 66.05 | cond=4970.32 sr=1.7449 orth=0.6029
+step 1240/2000 | loss 4.7272 (lm=4.1610 kd=0.82188 spec=0.02202 ortho=0.13324) | ppl 64.14 | cond=5043.29 sr=1.8333 orth=0.6029
+step 1250/2000 | loss 4.8102 (lm=4.2254 kd=0.85820 spec=0.02261 ortho=0.13314) | ppl 68.40 | cond=5748.33 sr=1.8911 orth=0.6029
+step 1260/2000 | loss 4.6539 (lm=4.0768 kd=0.84453 spec=0.02195 ortho=0.13289) | ppl 58.95 | cond=4836.13 sr=1.7428 orth=0.6029
+step 1270/2000 | loss 4.7674 (lm=4.1861 kd=0.85430 spec=0.02150 ortho=0.13267) | ppl 65.77 | cond=5223.54 sr=1.8527 orth=0.6029
+step 1280/2000 | loss 4.5741 (lm=4.0160 kd=0.80781 spec=0.02168 ortho=0.13243) | ppl 55.48 | cond=4366.54 sr=1.7120 orth=0.6029
+step 1290/2000 | loss 4.3622 (lm=3.8207 kd=0.77461 spec=0.02203 ortho=0.13219) | ppl 45.64 | cond=5277.48 sr=1.7784 orth=0.6028
+step 1300/2000 | loss 4.5312 (lm=3.9750 kd=0.80664 spec=0.02097 ortho=0.13196) | ppl 53.25 | cond=5249.16 sr=1.7238 orth=0.6028
+step 1310/2000 | loss 4.6530 (lm=4.0998 kd=0.80078 spec=0.02107 ortho=0.13180) | ppl 60.33 | cond=5615.30 sr=1.7848 orth=0.6027
+step 1320/2000 | loss 4.4357 (lm=3.8751 kd=0.81484 spec=0.02164 ortho=0.13163) | ppl 48.19 | cond=5052.08 sr=1.6921 orth=0.6027
+step 1330/2000 | loss 4.8377 (lm=4.2937 kd=0.78398 spec=0.02055 ortho=0.13149) | ppl 73.24 | cond=4888.75 sr=1.8107 orth=0.6027
+step 1340/2000 | loss 4.7277 (lm=4.1712 kd=0.80977 spec=0.02041 ortho=0.13127) | ppl 64.79 | cond=5381.66 sr=1.7460 orth=0.6026
+step 1350/2000 | loss 4.6200 (lm=4.0747 kd=0.78672 spec=0.02075 ortho=0.13117) | ppl 58.83 | cond=4911.25 sr=1.8123 orth=0.6026
+step 1360/2000 | loss 4.4839 (lm=3.9533 kd=0.75781 spec=0.02069 ortho=0.13100) | ppl 52.11 | cond=4844.00 sr=1.6654 orth=0.6026
+step 1370/2000 | loss 4.5930 (lm=4.0386 kd=0.80469 spec=0.02118 ortho=0.13080) | ppl 56.75 | cond=5112.41 sr=1.7691 orth=0.6025
+step 1380/2000 | loss 4.6021 (lm=4.0560 kd=0.78984 spec=0.02061 ortho=0.13063) | ppl 57.74 | cond=4824.65 sr=1.7410 orth=0.6025
+step 1390/2000 | loss 4.8964 (lm=4.3561 kd=0.78008 spec=0.01969 ortho=0.13058) | ppl 77.95 | cond=5187.30 sr=1.7607 orth=0.6024
+step 1400/2000 | loss 4.8341 (lm=4.3094 kd=0.74609 spec=0.02131 ortho=0.13042) | ppl 74.39 | cond=5381.40 sr=1.6784 orth=0.6024
+step 1410/2000 | loss 4.8516 (lm=4.3228 kd=0.75469 spec=0.02113 ortho=0.13030) | ppl 75.40 | cond=4648.74 sr=1.7146 orth=0.6023
+step 1420/2000 | loss 4.7035 (lm=4.1650 kd=0.77422 spec=0.02119 ortho=0.13020) | ppl 64.39 | cond=5040.65 sr=1.7323 orth=0.6023
+step 1430/2000 | loss 4.8553 (lm=4.3242 kd=0.76055 spec=0.02075 ortho=0.13007) | ppl 75.51 | cond=4649.36 sr=1.6728 orth=0.6022
+step 1440/2000 | loss 4.7704 (lm=4.2532 kd=0.73477 spec=0.01987 ortho=0.12991) | ppl 70.33 | cond=4672.94 sr=1.6237 orth=0.6022
+step 1450/2000 | loss 4.7380 (lm=4.2137 kd=0.74961 spec=0.01968 ortho=0.12981) | ppl 67.61 | cond=5097.42 sr=1.7453 orth=0.6021
+step 1460/2000 | loss 4.9699 (lm=4.4425 kd=0.75430 spec=0.02059 ortho=0.12967) | ppl 84.99 | cond=4591.49 sr=1.7035 orth=0.6020
+step 1470/2000 | loss 4.7632 (lm=4.2461 kd=0.73633 spec=0.01936 ortho=0.12957) | ppl 69.83 | cond=4675.75 sr=1.6743 orth=0.6020
+step 1480/2000 | loss 4.4119 (lm=3.8917 kd=0.74180 spec=0.01974 ortho=0.12947) | ppl 49.00 | cond=5173.03 sr=1.6934 orth=0.6019
+step 1490/2000 | loss 4.7806 (lm=4.2659 kd=0.73125 spec=0.01971 ortho=0.12937) | ppl 71.23 | cond=4869.30 sr=1.6974 orth=0.6019
+step 1500/2000 | loss 4.7195 (lm=4.1995 kd=0.73945 spec=0.02093 ortho=0.12929) | ppl 66.65 | cond=4931.09 sr=1.7179 orth=0.6019
+step 1510/2000 | loss 4.6517 (lm=4.1395 kd=0.72500 spec=0.02044 ortho=0.12921) | ppl 62.77 | cond=5429.13 sr=1.7675 orth=0.6018
+step 1520/2000 | loss 4.6364 (lm=4.1134 kd=0.74414 spec=0.02178 ortho=0.12914) | ppl 61.15 | cond=4610.32 sr=1.7427 orth=0.6018
+step 1530/2000 | loss 4.7644 (lm=4.2349 kd=0.75586 spec=0.02246 ortho=0.12912) | ppl 69.05 | cond=4871.33 sr=1.7970 orth=0.6017
+step 1540/2000 | loss 4.3139 (lm=3.7962 kd=0.73438 spec=0.02140 ortho=0.12912) | ppl 44.53 | cond=5171.25 sr=1.7337 orth=0.6017
+step 1550/2000 | loss 4.4424 (lm=3.9244 kd=0.73750 spec=0.02016 ortho=0.12909) | ppl 50.62 | cond=5064.37 sr=1.8349 orth=0.6017
+step 1560/2000 | loss 4.3554 (lm=3.8479 kd=0.71602 spec=0.02051 ortho=0.12901) | ppl 46.90 | cond=5374.80 sr=1.7263 orth=0.6017
+step 1570/2000 | loss 4.5968 (lm=4.1020 kd=0.69297 spec=0.01937 ortho=0.12894) | ppl 60.46 | cond=4925.34 sr=1.7248 orth=0.6017
+step 1580/2000 | loss 4.5588 (lm=4.0375 kd=0.74375 spec=0.02055 ortho=0.12890) | ppl 56.68 | cond=4911.13 sr=1.7178 orth=0.6016
+step 1590/2000 | loss 4.7939 (lm=4.2887 kd=0.71250 spec=0.02009 ortho=0.12888) | ppl 72.87 | cond=4665.38 sr=1.7032 orth=0.6016
+step 1600/2000 | loss 4.7107 (lm=4.1987 kd=0.72734 spec=0.01950 ortho=0.12882) | ppl 66.60 | cond=4848.66 sr=1.6458 orth=0.6016
+step 1610/2000 | loss 4.6855 (lm=4.1708 kd=0.73125 spec=0.02028 ortho=0.12876) | ppl 64.77 | cond=4549.43 sr=1.7490 orth=0.6016
+step 1620/2000 | loss 4.4682 (lm=3.9670 kd=0.70586 spec=0.01949 ortho=0.12871) | ppl 52.83 | cond=5175.24 sr=1.7410 orth=0.6016
+step 1630/2000 | loss 4.4635 (lm=3.9723 kd=0.68477 spec=0.02017 ortho=0.12867) | ppl 53.11 | cond=4805.57 sr=1.6509 orth=0.6015
+step 1640/2000 | loss 4.4617 (lm=3.9608 kd=0.70469 spec=0.01991 ortho=0.12863) | ppl 52.50 | cond=4989.95 sr=1.7164 orth=0.6015
+step 1650/2000 | loss 4.4248 (lm=3.9179 kd=0.71680 spec=0.01984 ortho=0.12859) | ppl 50.30 | cond=5247.65 sr=1.6787 orth=0.6015
+step 1660/2000 | loss 4.5274 (lm=4.0235 kd=0.71055 spec=0.02013 ortho=0.12856) | ppl 55.89 | cond=4340.91 sr=1.7752 orth=0.6015
+step 1670/2000 | loss 4.5519 (lm=4.0496 kd=0.70781 spec=0.01989 ortho=0.12857) | ppl 57.37 | cond=5331.79 sr=1.7263 orth=0.6015
+step 1680/2000 | loss 4.4438 (lm=3.9379 kd=0.71211 spec=0.02129 ortho=0.12858) | ppl 51.31 | cond=4998.84 sr=1.7992 orth=0.6015
+step 1690/2000 | loss 4.6343 (lm=4.1251 kd=0.72266 spec=0.01936 ortho=0.12855) | ppl 61.87 | cond=5793.70 sr=1.9021 orth=0.6015
+step 1700/2000 | loss 4.5467 (lm=4.0399 kd=0.71602 spec=0.02026 ortho=0.12851) | ppl 56.82 | cond=4836.12 sr=1.6940 orth=0.6015
+step 1710/2000 | loss 4.5753 (lm=4.0651 kd=0.72344 spec=0.01999 ortho=0.12850) | ppl 58.27 | cond=5337.56 sr=1.7367 orth=0.6015
+step 1720/2000 | loss 4.7746 (lm=4.2788 kd=0.69570 spec=0.01940 ortho=0.12848) | ppl 72.16 | cond=4709.08 sr=1.7195 orth=0.6014
+step 1730/2000 | loss 4.3244 (lm=3.8112 kd=0.72813 spec=0.02068 ortho=0.12846) | ppl 45.21 | cond=5060.41 sr=1.7112 orth=0.6014
+step 1740/2000 | loss 4.4131 (lm=3.9055 kd=0.71875 spec=0.01982 ortho=0.12845) | ppl 49.67 | cond=4848.85 sr=1.6901 orth=0.6014
+step 1750/2000 | loss 4.4701 (lm=3.9711 kd=0.70391 spec=0.01863 ortho=0.12843) | ppl 53.04 | cond=4651.75 sr=1.6539 orth=0.6014
+step 1760/2000 | loss 4.4991 (lm=4.0023 kd=0.69766 spec=0.01954 ortho=0.12842) | ppl 54.72 | cond=4961.77 sr=1.7098 orth=0.6014
+step 1770/2000 | loss 4.4906 (lm=3.9528 kd=0.77812 spec=0.02040 ortho=0.12841) | ppl 52.08 | cond=5250.67 sr=1.6714 orth=0.6014
+step 1780/2000 | loss 4.1455 (lm=3.6506 kd=0.69141 spec=0.02078 ortho=0.12840) | ppl 38.50 | cond=5040.55 sr=1.7496 orth=0.6014
+step 1790/2000 | loss 4.3948 (lm=3.8955 kd=0.70352 spec=0.01913 ortho=0.12840) | ppl 49.18 | cond=5204.93 sr=1.7184 orth=0.6014
+step 1800/2000 | loss 4.6172 (lm=4.1129 kd=0.71172 spec=0.02011 ortho=0.12839) | ppl 61.12 | cond=5038.14 sr=1.7599 orth=0.6014
+step 1810/2000 | loss 4.5222 (lm=4.0197 kd=0.70859 spec=0.01983 ortho=0.12839) | ppl 55.68 | cond=4956.64 sr=1.8164 orth=0.6014
+step 1820/2000 | loss 4.4799 (lm=3.9841 kd=0.69570 spec=0.01951 ortho=0.12838) | ppl 53.74 | cond=4595.09 sr=1.7834 orth=0.6014
+step 1830/2000 | loss 4.3769 (lm=3.8673 kd=0.72188 spec=0.02030 ortho=0.12838) | ppl 47.81 | cond=4621.07 sr=1.7457 orth=0.6014
+step 1840/2000 | loss 4.6398 (lm=4.1150 kd=0.75117 spec=0.02085 ortho=0.12838) | ppl 61.25 | cond=5271.25 sr=1.7356 orth=0.6014
+step 1850/2000 | loss 4.5005 (lm=4.0002 kd=0.70508 spec=0.01937 ortho=0.12838) | ppl 54.61 | cond=4542.67 sr=1.7463 orth=0.6014
+step 1860/2000 | loss 4.5652 (lm=4.0648 kd=0.70312 spec=0.02049 ortho=0.12837) | ppl 58.25 | cond=4436.13 sr=1.7571 orth=0.6014
+step 1870/2000 | loss 4.3656 (lm=3.8673 kd=0.70000 spec=0.01996 ortho=0.12837) | ppl 47.81 | cond=4445.32 sr=1.7193 orth=0.6014
+step 1880/2000 | loss 4.7303 (lm=4.2191 kd=0.72734 spec=0.01923 ortho=0.12837) | ppl 67.97 | cond=4565.29 sr=1.7521 orth=0.6014
+step 1890/2000 | loss 4.8754 (lm=4.3729 kd=0.70820 spec=0.02008 ortho=0.12837) | ppl 79.27 | cond=4739.85 sr=1.6542 orth=0.6014
+step 1900/2000 | loss 4.5119 (lm=4.0041 kd=0.71875 spec=0.02008 ortho=0.12837) | ppl 54.82 | cond=4972.54 sr=1.7680 orth=0.6014
+step 1910/2000 | loss 4.4760 (lm=3.9645 kd=0.72422 spec=0.02097 ortho=0.12837) | ppl 52.70 | cond=4744.87 sr=1.8133 orth=0.6014
+step 1920/2000 | loss 4.2486 (lm=3.7517 kd=0.69688 spec=0.02012 ortho=0.12837) | ppl 42.59 | cond=5284.32 sr=1.7363 orth=0.6014
+step 1930/2000 | loss 4.3570 (lm=3.8468 kd=0.72383 spec=0.01996 ortho=0.12837) | ppl 46.84 | cond=4996.62 sr=1.7975 orth=0.6014
+step 1940/2000 | loss 4.6254 (lm=4.1152 kd=0.72422 spec=0.01972 ortho=0.12837) | ppl 61.27 | cond=4782.80 sr=1.7353 orth=0.6014
+step 1950/2000 | loss 4.8668 (lm=4.3553 kd=0.72422 spec=0.02099 ortho=0.12837) | ppl 77.89 | cond=4963.71 sr=1.7026 orth=0.6014
+step 1960/2000 | loss 4.5343 (lm=4.0289 kd=0.71445 spec=0.01985 ortho=0.12837) | ppl 56.20 | cond=5048.11 sr=1.8095 orth=0.6014
+step 1970/2000 | loss 4.1939 (lm=3.6992 kd=0.69258 spec=0.01996 ortho=0.12837) | ppl 40.42 | cond=4855.11 sr=1.7298 orth=0.6014
+step 1980/2000 | loss 4.5131 (lm=4.0122 kd=0.70430 spec=0.02037 ortho=0.12837) | ppl 55.27 | cond=4642.58 sr=1.6678 orth=0.6014
+step 1990/2000 | loss 4.7196 (lm=4.2149 kd=0.71328 spec=0.01971 ortho=0.12837) | ppl 67.68 | cond=4750.13 sr=1.7019 orth=0.6014
+step 2000/2000 | loss 4.3374 (lm=3.8370 kd=0.70742 spec=0.01837 ortho=0.12837) | ppl 46.38 | cond=5136.40 sr=1.7168 orth=0.6014
+saved results to qwen_ska_reg/results/json/dist1_o-srip.json
+[task 11] end = 2026-05-04T06:54:57-07:00

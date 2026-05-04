@@ -1,0 +1,9 @@
+[setup] cwd=/projects/m000151/arjo/qwen-ska-reg  python=/projects/m000151/arjo/qwen-ska-reg/.venv/bin/python  conda env=  HF_HOME=/projects/m000151/arjo/qwen-ska-reg/.runtime/hf_cache
+[task 14/14] cell = sigmax_o-srip
+    norm_mode = none
+    spec_reg  = sigmax (λ=0.01)
+    ortho_reg = srip (λ=1.0)
+    node      = n04
+    start     = 2026-05-04T10:06:33-07:00
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB, 81106 MiB
