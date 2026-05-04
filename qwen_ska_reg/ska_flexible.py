@@ -74,8 +74,13 @@ class FlexibleSKAModule(SKAModule):
             return torch.ones(n, device=device, dtype=dtype) / sigma.clamp_min(self.sigma_floor)
 
         if self.norm_mode == "rlax":
+            # ssn_gamma is kept in fp32 (see flexible_model.load_runtime), so
+            # the computation here is fp32 even when sigma is bf16. Cast the
+            # output back to dtype so downstream BlockCausalSKAFunction.apply
+            # sees a tensor matching the others; gradient still flows through
+            # .to() back to the fp32 ssn_gamma.
             gamma = self.gamma_min + (self.gamma_max - self.gamma_min) * torch.sigmoid(self.ssn_gamma)
-            return gamma / sigma.clamp_min(self.sigma_floor)
+            return (gamma / sigma.clamp_min(self.sigma_floor)).to(dtype)
 
         raise ValueError(f"Unknown norm_mode: {self.norm_mode}")
 
@@ -119,6 +124,10 @@ class FlexibleSKAModule(SKAModule):
             if pad_len > 0:
                 y_hat = y_hat[:, :T_s]
 
-        y_hat = self.eta * y_hat.to(hidden_states.dtype)
+        # eta is kept in fp32 (see flexible_model.load_runtime), so this
+        # multiplication promotes y_hat to fp32. Cast back to hidden_states.dtype
+        # so out_proj's bf16 Linear receives matching-dtype input. The .to() is
+        # differentiable and gradient still flows back to fp32 eta.
+        y_hat = (self.eta * y_hat.to(hidden_states.dtype)).to(hidden_states.dtype)
         return self.out_proj(y_hat.reshape(B, T, H * P))
 
