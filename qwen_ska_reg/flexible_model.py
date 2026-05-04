@@ -56,7 +56,6 @@ def make_base_config(cfg: ExperimentConfig) -> SKAFinetuneConfig:
         logging_steps=cfg.logging_steps,
         save_steps=cfg.save_steps,
         seed=cfg.seed,
-        correct_labels=cfg.correct_labels,
     )
 
 
