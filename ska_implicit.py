@@ -147,6 +147,26 @@ class BlockCausalSKAFunction(torch.autograd.Function):
 
         xK = xs[-1]  # [N, r, S]
 
+        # ----- grad_alpha -------------------------------------------------
+        # Forward: x_K = α^K · (L^{-1} M)^K · x_0  (α appears K times,
+        # all using the same scalar per chunk). Therefore:
+        #   dy/dα = K · y / α   for K > 0; 0 for K == 0
+        #   grad_α = sum_(S,P) (grad_y · y) · K / α
+        if K > 0:
+            y_for_grad = (Cv @ xK).transpose(-1, -2)               # [N, S, P]
+            inner = (grad_y * y_for_grad).sum(dim=(-2, -1))         # [N]
+            alpha_safe = alpha.clamp(min=1e-8) if alpha.dim() else alpha.clamp_min(1e-8)
+            if alpha.dim() == 0:
+                grad_alpha = inner.sum() * (float(K) / alpha_safe)
+            elif alpha.dim() == 1:
+                grad_alpha = inner * (float(K) / alpha_safe)
+            else:
+                # alpha shape matches a broadcast pattern; reduce inner to that.
+                grad_alpha = (inner * float(K)).reshape(alpha.shape) / alpha_safe
+        else:
+            grad_alpha = torch.zeros_like(alpha)
+        # ------------------------------------------------------------------
+
         # grad_y: [N, S, P] -> [N, P, S]
         grad_yt = grad_y.transpose(-1, -2).contiguous()
 
@@ -187,7 +207,7 @@ class BlockCausalSKAFunction(torch.autograd.Function):
         # grad_q: [N, r, S] -> [N, S, r]
         grad_q = grad_q_t.transpose(-1, -2).contiguous()
 
-        return grad_G, grad_M, grad_Cv, grad_q, None, None
+        return grad_G, grad_M, grad_Cv, grad_q, grad_alpha, None
 
 
 def block_causal_ska(G, M, Cv, q, gamma, power_K, ridge_eps=1e-3):
