@@ -25,6 +25,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
+#SBATCH --no-requeue
 #SBATCH --chdir=/projects/m000151/arjo/qwen-ska-reg
 #SBATCH --output=qwen_ska_reg/results/logs/%x_%A_%a.out
 #SBATCH --error=qwen_ska_reg/results/logs/%x_%A_%a.err
