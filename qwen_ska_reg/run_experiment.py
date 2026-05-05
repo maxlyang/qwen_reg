@@ -129,6 +129,12 @@ def main():
     _save_results(result_path, results)
     print(f"saved results to {result_path}")
 
+    # Hard-exit so background data-loader prefetch threads (non-daemon) don't
+    # keep the process alive retrying after results are already on disk.
+    import os, sys
+    sys.stdout.flush(); sys.stderr.flush()
+    os._exit(0)
+
 
 if __name__ == "__main__":
     main()

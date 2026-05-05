@@ -27,7 +27,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
-#SBATCH --chdir=/scratch/m000151/maxlyang/ska-distill-reg
+#SBATCH --chdir=/projects/m000151/arjo/qwen-ska-reg
 #SBATCH --output=qwen_ska_reg/results/logs/%x_%A_%a.out
 #SBATCH --error=qwen_ska_reg/results/logs/%x_%A_%a.err
 
@@ -36,19 +36,16 @@
 set -eo pipefail
 
 # Edit these two paths if your cluster layout differs.
-REPO_DIR=/scratch/m000151/maxlyang/ska-distill-reg
+REPO_DIR=/projects/m000151/arjo/qwen-ska-reg
 QWEN_SKA_ROOT=/scratch/m000151/maxlyang/qwen_ska     # for shared HF cache + venv
 
 # Reuse the Qwen 3.5-9B + WikiText caches downloaded during the previous
 # sweep. The repo's flexible_model.py uses os.environ.setdefault for HF_HOME,
 # which defers to ours when we set it first.
-export HF_HOME=$QWEN_SKA_ROOT/hf_cache
-export HF_HUB_CACHE=$HF_HOME/hub
-export HUGGINGFACE_HUB_CACHE=$HF_HOME/hub
 export TOKENIZERS_PARALLELISM=false
 
-source $QWEN_SKA_ROOT/miniconda3/etc/profile.d/conda.sh
-conda activate ska
+source /projects/m000151/arjo/qwen-ska-reg/.venv/bin/activate
+
 module load cuda12.9/toolkit
 
 mkdir -p $REPO_DIR/qwen_ska_reg/results/logs
@@ -115,11 +112,13 @@ python -m qwen_ska_reg.run_experiment \
     --run_name      "$RUN_NAME" \
     --seed          42 \
     --mm_weight     0 \
+    --code_weight   0 \
+    --code_weight   0 \
     --max_steps     2000 \
     --norm_mode     "$NORM_MODE" \
     --spec_reg      "$SPEC_REG" \
     --spec_lambda   "$SPEC_LAMBDA" \
     --ortho_reg     "$ORTHO_REG" \
-    --ortho_lambda  "$ORTHO_LAMBDA"
+    --ortho_lambda  "$ORTHO_LAMBDA" || true
 
 echo "[task $SLURM_ARRAY_TASK_ID] end = $(date -Iseconds)"
