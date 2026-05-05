@@ -41,29 +41,36 @@ def main():
     ska_model, _tokenizer, _processor, data_loader, device = load_runtime(cfg)
     spec_reg, ortho_reg = build_regularizers(cfg)
 
-    # Separate scalar SKA params (ssn_gamma, eta) so they can have a higher lr
-    # and zero weight decay. Their gradients are small/sign-oscillating in real
-    # training; without bumping, AdamW updates won't visibly shift them.
-    SCALAR_LR_MULT = 25.0   # 25× for the scalars (ssn_gamma + eta).
-    scalar_params, other_params = [], []
+    # Three param groups so we can tune the scalars independently.
+    # ssn_gamma is sigmoid-compressed (γ ∈ [γ_min, γ_max]), so a swing in γ
+    # corresponds to a much larger swing in the logit. Bump it harder than eta.
+    GAMMA_LR_MULT = 50.0    # ssn_gamma — sigmoid-bounded, can take more
+    ETA_LR_MULT   = 25.0    # eta — unbounded, keep modest to avoid runaway
+
+    gamma_params, eta_params, other_params = [], [], []
     for n, p in ska_model.named_parameters():
         if not p.requires_grad:
             continue
-        if n.endswith('.ssn_gamma') or n.endswith('.eta'):
-            scalar_params.append(p)
+        if n.endswith('.ssn_gamma'):
+            gamma_params.append(p)
+        elif n.endswith('.eta'):
+            eta_params.append(p)
         else:
             other_params.append(p)
 
-    trainable = scalar_params + other_params
+    trainable = gamma_params + eta_params + other_params
     optimizer = torch.optim.AdamW(
         [
-            {'params': scalar_params, 'lr': cfg.lr * SCALAR_LR_MULT, 'weight_decay': 0.0},
-            {'params': other_params,  'lr': cfg.lr,                  'weight_decay': cfg.weight_decay},
+            {'params': gamma_params, 'lr': cfg.lr * GAMMA_LR_MULT, 'weight_decay': 0.0},
+            {'params': eta_params,   'lr': cfg.lr * ETA_LR_MULT,   'weight_decay': 0.0},
+            {'params': other_params, 'lr': cfg.lr,                  'weight_decay': cfg.weight_decay},
         ],
         betas=(0.9, 0.95),
     )
-    print(f"[run_experiment] {len(scalar_params)} scalar params at lr={cfg.lr * SCALAR_LR_MULT:.4g}, "
-          f"{len(other_params)} other params at lr={cfg.lr:.4g}")
+    print(f"[run_experiment] "
+          f"ssn_gamma: {len(gamma_params)} params at lr={cfg.lr * GAMMA_LR_MULT:.4g}; "
+          f"eta: {len(eta_params)} params at lr={cfg.lr * ETA_LR_MULT:.4g}; "
+          f"other: {len(other_params)} params at lr={cfg.lr:.4g}")
     scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=cfg.warmup_steps, num_training_steps=cfg.max_steps)
 
     results = {
