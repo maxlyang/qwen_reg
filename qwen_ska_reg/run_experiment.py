@@ -41,8 +41,29 @@ def main():
     ska_model, _tokenizer, _processor, data_loader, device = load_runtime(cfg)
     spec_reg, ortho_reg = build_regularizers(cfg)
 
-    trainable = [p for p in ska_model.parameters() if p.requires_grad]
-    optimizer = torch.optim.AdamW(trainable, lr=cfg.lr, betas=(0.9, 0.95), weight_decay=cfg.weight_decay)
+    # Separate scalar SKA params (ssn_gamma, eta) so they can have a higher lr
+    # and zero weight decay. Their gradients are small/sign-oscillating in real
+    # training; without bumping, AdamW updates won't visibly shift them.
+    SCALAR_LR_MULT = 25.0   # 25× for the scalars (ssn_gamma + eta).
+    scalar_params, other_params = [], []
+    for n, p in ska_model.named_parameters():
+        if not p.requires_grad:
+            continue
+        if n.endswith('.ssn_gamma') or n.endswith('.eta'):
+            scalar_params.append(p)
+        else:
+            other_params.append(p)
+
+    trainable = scalar_params + other_params
+    optimizer = torch.optim.AdamW(
+        [
+            {'params': scalar_params, 'lr': cfg.lr * SCALAR_LR_MULT, 'weight_decay': 0.0},
+            {'params': other_params,  'lr': cfg.lr,                  'weight_decay': cfg.weight_decay},
+        ],
+        betas=(0.9, 0.95),
+    )
+    print(f"[run_experiment] {len(scalar_params)} scalar params at lr={cfg.lr * SCALAR_LR_MULT:.4g}, "
+          f"{len(other_params)} other params at lr={cfg.lr:.4g}")
     scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=cfg.warmup_steps, num_training_steps=cfg.max_steps)
 
     results = {
