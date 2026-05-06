@@ -44,7 +44,7 @@ def main():
     # Three param groups so we can tune the scalars independently.
     # ssn_gamma is sigmoid-compressed (γ ∈ [γ_min, γ_max]), so a swing in γ
     # corresponds to a much larger swing in the logit. Bump it harder than eta.
-    GAMMA_LR_MULT = 50.0    # ssn_gamma — sigmoid-bounded, can take more
+    GAMMA_LR_MULT = 10.0    # ssn_gamma — sigmoid-bounded, lower than 50× to test moderate setting
     ETA_LR_MULT   = 25.0    # eta — unbounded, keep modest to avoid runaway
 
     gamma_params, eta_params, other_params = [], [], []
