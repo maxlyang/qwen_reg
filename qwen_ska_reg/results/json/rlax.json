@@ -111,7 +111,7 @@
       "ortho_residual_mean": 0.1003401055932045,
       "ortho_residual_max": 0.11806590110063553,
       "eta_mean": 1.478515625,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 50,
@@ -128,7 +128,7 @@
       "ortho_residual_mean": 0.11857575178146362,
       "ortho_residual_max": 0.13706620037555695,
       "eta_mean": 1.46875,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 60,
@@ -145,7 +145,7 @@
       "ortho_residual_mean": 0.13399523496627808,
       "ortho_residual_max": 0.15428675711154938,
       "eta_mean": 1.4521484375,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 70,
@@ -162,7 +162,7 @@
       "ortho_residual_mean": 0.14958302676677704,
       "ortho_residual_max": 0.17083553969860077,
       "eta_mean": 1.4169921875,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 80,
@@ -179,7 +179,7 @@
       "ortho_residual_mean": 0.16315366327762604,
       "ortho_residual_max": 0.19095531105995178,
       "eta_mean": 1.3994140625,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 90,
@@ -196,7 +196,7 @@
       "ortho_residual_mean": 0.17515349388122559,
       "ortho_residual_max": 0.20934142172336578,
       "eta_mean": 1.380859375,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 100,
@@ -213,7 +213,7 @@
       "ortho_residual_mean": 0.18721944093704224,
       "ortho_residual_max": 0.2262648046016693,
       "eta_mean": 1.3603515625,
-      "ssn_gamma_mean": 0.99951171875
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 110,
@@ -230,7 +230,7 @@
       "ortho_residual_mean": 0.2006511092185974,
       "ortho_residual_max": 0.24109090864658356,
       "eta_mean": 1.333984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 120,
@@ -247,7 +247,7 @@
       "ortho_residual_mean": 0.21424707770347595,
       "ortho_residual_max": 0.2535415291786194,
       "eta_mean": 1.3046875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 130,
@@ -264,7 +264,7 @@
       "ortho_residual_mean": 0.2269934117794037,
       "ortho_residual_max": 0.2642466127872467,
       "eta_mean": 1.27734375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 140,
@@ -281,7 +281,7 @@
       "ortho_residual_mean": 0.23937326669692993,
       "ortho_residual_max": 0.27352845668792725,
       "eta_mean": 1.255859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 150,
@@ -298,7 +298,7 @@
       "ortho_residual_mean": 0.2511174976825714,
       "ortho_residual_max": 0.28262120485305786,
       "eta_mean": 1.240234375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 160,
@@ -315,7 +315,7 @@
       "ortho_residual_mean": 0.25981128215789795,
       "ortho_residual_max": 0.2923015058040619,
       "eta_mean": 1.2353515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 170,
@@ -332,7 +332,7 @@
       "ortho_residual_mean": 0.26824840903282166,
       "ortho_residual_max": 0.30300813913345337,
       "eta_mean": 1.2216796875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 180,
@@ -349,7 +349,7 @@
       "ortho_residual_mean": 0.2780132293701172,
       "ortho_residual_max": 0.31357550621032715,
       "eta_mean": 1.205078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 190,
@@ -366,7 +366,7 @@
       "ortho_residual_mean": 0.28683626651763916,
       "ortho_residual_max": 0.32517698407173157,
       "eta_mean": 1.2001953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 200,
@@ -383,7 +383,7 @@
       "ortho_residual_mean": 0.2965153455734253,
       "ortho_residual_max": 0.3376714885234833,
       "eta_mean": 1.1953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 210,
@@ -400,7 +400,7 @@
       "ortho_residual_mean": 0.30816933512687683,
       "ortho_residual_max": 0.3473738133907318,
       "eta_mean": 1.1875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 220,
@@ -417,7 +417,7 @@
       "ortho_residual_mean": 0.3191160559654236,
       "ortho_residual_max": 0.35856893658638,
       "eta_mean": 1.1826171875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 230,
@@ -434,7 +434,7 @@
       "ortho_residual_mean": 0.32956451177597046,
       "ortho_residual_max": 0.3667982816696167,
       "eta_mean": 1.1767578125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 240,
@@ -451,7 +451,7 @@
       "ortho_residual_mean": 0.3407096266746521,
       "ortho_residual_max": 0.3745933473110199,
       "eta_mean": 1.1591796875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 250,
@@ -468,7 +468,7 @@
       "ortho_residual_mean": 0.35147690773010254,
       "ortho_residual_max": 0.38488370180130005,
       "eta_mean": 1.14208984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 260,
@@ -485,7 +485,7 @@
       "ortho_residual_mean": 0.3623240292072296,
       "ortho_residual_max": 0.3952111303806305,
       "eta_mean": 1.11083984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 270,
@@ -502,7 +502,7 @@
       "ortho_residual_mean": 0.3728829324245453,
       "ortho_residual_max": 0.4040784239768982,
       "eta_mean": 1.0830078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 280,
@@ -519,7 +519,7 @@
       "ortho_residual_mean": 0.3826789855957031,
       "ortho_residual_max": 0.41658109426498413,
       "eta_mean": 1.06298828125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 290,
@@ -536,7 +536,7 @@
       "ortho_residual_mean": 0.3920833468437195,
       "ortho_residual_max": 0.42851319909095764,
       "eta_mean": 1.050537109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 300,
@@ -553,7 +553,7 @@
       "ortho_residual_mean": 0.4005374312400818,
       "ortho_residual_max": 0.4381123483181,
       "eta_mean": 1.0308837890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 310,
@@ -570,7 +570,7 @@
       "ortho_residual_mean": 0.40921056270599365,
       "ortho_residual_max": 0.44801032543182373,
       "eta_mean": 1.008056640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 320,
@@ -587,7 +587,7 @@
       "ortho_residual_mean": 0.418481707572937,
       "ortho_residual_max": 0.4580693542957306,
       "eta_mean": 0.9818115234375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 330,
@@ -604,7 +604,7 @@
       "ortho_residual_mean": 0.42727017402648926,
       "ortho_residual_max": 0.46916982531547546,
       "eta_mean": 0.9483642578125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 340,
@@ -621,7 +621,7 @@
       "ortho_residual_mean": 0.4359096884727478,
       "ortho_residual_max": 0.47925135493278503,
       "eta_mean": 0.924072265625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 350,
@@ -638,7 +638,7 @@
       "ortho_residual_mean": 0.44455090165138245,
       "ortho_residual_max": 0.48931393027305603,
       "eta_mean": 0.899169921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 360,
@@ -655,7 +655,7 @@
       "ortho_residual_mean": 0.45336800813674927,
       "ortho_residual_max": 0.50010085105896,
       "eta_mean": 0.8634033203125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 370,
@@ -672,7 +672,7 @@
       "ortho_residual_mean": 0.461808443069458,
       "ortho_residual_max": 0.5096716284751892,
       "eta_mean": 0.83673095703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 380,
@@ -689,7 +689,7 @@
       "ortho_residual_mean": 0.4693560004234314,
       "ortho_residual_max": 0.5175480842590332,
       "eta_mean": 0.82037353515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 390,
@@ -706,7 +706,7 @@
       "ortho_residual_mean": 0.4766767621040344,
       "ortho_residual_max": 0.5246516466140747,
       "eta_mean": 0.80218505859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 400,
@@ -723,7 +723,7 @@
       "ortho_residual_mean": 0.48406052589416504,
       "ortho_residual_max": 0.5316842198371887,
       "eta_mean": 0.786376953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 410,
@@ -740,7 +740,7 @@
       "ortho_residual_mean": 0.49120208621025085,
       "ortho_residual_max": 0.5383107662200928,
       "eta_mean": 0.76800537109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 420,
@@ -757,7 +757,7 @@
       "ortho_residual_mean": 0.49836277961730957,
       "ortho_residual_max": 0.5447270274162292,
       "eta_mean": 0.74566650390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 430,
@@ -774,7 +774,7 @@
       "ortho_residual_mean": 0.5050756931304932,
       "ortho_residual_max": 0.5507914423942566,
       "eta_mean": 0.7333984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 440,
@@ -791,7 +791,7 @@
       "ortho_residual_mean": 0.5114454030990601,
       "ortho_residual_max": 0.5559409856796265,
       "eta_mean": 0.71673583984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 450,
@@ -808,7 +808,7 @@
       "ortho_residual_mean": 0.5179486274719238,
       "ortho_residual_max": 0.5611799955368042,
       "eta_mean": 0.692108154296875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 460,
@@ -825,7 +825,7 @@
       "ortho_residual_mean": 0.5244020223617554,
       "ortho_residual_max": 0.5666121244430542,
       "eta_mean": 0.67291259765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 470,
@@ -842,7 +842,7 @@
       "ortho_residual_mean": 0.5306223630905151,
       "ortho_residual_max": 0.5705718994140625,
       "eta_mean": 0.6573486328125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 480,
@@ -859,7 +859,7 @@
       "ortho_residual_mean": 0.5366976261138916,
       "ortho_residual_max": 0.5771104693412781,
       "eta_mean": 0.64202880859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 490,
@@ -876,7 +876,7 @@
       "ortho_residual_mean": 0.5425257682800293,
       "ortho_residual_max": 0.5844870805740356,
       "eta_mean": 0.63134765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 500,
@@ -893,7 +893,7 @@
       "ortho_residual_mean": 0.5479982495307922,
       "ortho_residual_max": 0.5897966027259827,
       "eta_mean": 0.624664306640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 510,
@@ -910,7 +910,7 @@
       "ortho_residual_mean": 0.553534984588623,
       "ortho_residual_max": 0.594823956489563,
       "eta_mean": 0.615509033203125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 520,
@@ -927,7 +927,7 @@
       "ortho_residual_mean": 0.5590273141860962,
       "ortho_residual_max": 0.6012581586837769,
       "eta_mean": 0.60699462890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 530,
@@ -944,7 +944,7 @@
       "ortho_residual_mean": 0.5644976496696472,
       "ortho_residual_max": 0.6070083975791931,
       "eta_mean": 0.596435546875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 540,
@@ -961,7 +961,7 @@
       "ortho_residual_mean": 0.5696057677268982,
       "ortho_residual_max": 0.6119996905326843,
       "eta_mean": 0.58416748046875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 550,
@@ -978,7 +978,7 @@
       "ortho_residual_mean": 0.5746351480484009,
       "ortho_residual_max": 0.6154114603996277,
       "eta_mean": 0.572540283203125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 560,
@@ -995,7 +995,7 @@
       "ortho_residual_mean": 0.5793447494506836,
       "ortho_residual_max": 0.6195470690727234,
       "eta_mean": 0.563079833984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 570,
@@ -1012,7 +1012,7 @@
       "ortho_residual_mean": 0.584312379360199,
       "ortho_residual_max": 0.6261159777641296,
       "eta_mean": 0.553863525390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 580,
@@ -1029,7 +1029,7 @@
       "ortho_residual_mean": 0.5892138481140137,
       "ortho_residual_max": 0.6323637366294861,
       "eta_mean": 0.545928955078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 590,
@@ -1046,7 +1046,7 @@
       "ortho_residual_mean": 0.5937179327011108,
       "ortho_residual_max": 0.6378509402275085,
       "eta_mean": 0.540435791015625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 600,
@@ -1063,7 +1063,7 @@
       "ortho_residual_mean": 0.5982241630554199,
       "ortho_residual_max": 0.6426810622215271,
       "eta_mean": 0.534271240234375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 610,
@@ -1080,7 +1080,7 @@
       "ortho_residual_mean": 0.6026594638824463,
       "ortho_residual_max": 0.6466694474220276,
       "eta_mean": 0.52740478515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 620,
@@ -1097,7 +1097,7 @@
       "ortho_residual_mean": 0.607036828994751,
       "ortho_residual_max": 0.6507983803749084,
       "eta_mean": 0.519775390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 630,
@@ -1114,7 +1114,7 @@
       "ortho_residual_mean": 0.6113221645355225,
       "ortho_residual_max": 0.6544339656829834,
       "eta_mean": 0.517425537109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 640,
@@ -1131,7 +1131,7 @@
       "ortho_residual_mean": 0.6151187419891357,
       "ortho_residual_max": 0.6586345434188843,
       "eta_mean": 0.517181396484375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 650,
@@ -1148,7 +1148,7 @@
       "ortho_residual_mean": 0.6190320253372192,
       "ortho_residual_max": 0.6624100208282471,
       "eta_mean": 0.510772705078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 660,
@@ -1165,7 +1165,7 @@
       "ortho_residual_mean": 0.6229962110519409,
       "ortho_residual_max": 0.6661209464073181,
       "eta_mean": 0.502166748046875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 670,
@@ -1182,7 +1182,7 @@
       "ortho_residual_mean": 0.6267101764678955,
       "ortho_residual_max": 0.6700143218040466,
       "eta_mean": 0.498260498046875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 680,
@@ -1199,7 +1199,7 @@
       "ortho_residual_mean": 0.6304342746734619,
       "ortho_residual_max": 0.6735420823097229,
       "eta_mean": 0.492889404296875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 690,
@@ -1216,7 +1216,7 @@
       "ortho_residual_mean": 0.6339499950408936,
       "ortho_residual_max": 0.6785405874252319,
       "eta_mean": 0.491973876953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 700,
@@ -1233,7 +1233,7 @@
       "ortho_residual_mean": 0.6372847557067871,
       "ortho_residual_max": 0.6822015643119812,
       "eta_mean": 0.4945068359375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 710,
@@ -1250,7 +1250,7 @@
       "ortho_residual_mean": 0.6404832601547241,
       "ortho_residual_max": 0.6853376030921936,
       "eta_mean": 0.493072509765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 720,
@@ -1267,7 +1267,7 @@
       "ortho_residual_mean": 0.6437069177627563,
       "ortho_residual_max": 0.689371645450592,
       "eta_mean": 0.491485595703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 730,
@@ -1284,7 +1284,7 @@
       "ortho_residual_mean": 0.6470359563827515,
       "ortho_residual_max": 0.6920964121818542,
       "eta_mean": 0.48577880859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 740,
@@ -1301,7 +1301,7 @@
       "ortho_residual_mean": 0.6501947641372681,
       "ortho_residual_max": 0.6958981156349182,
       "eta_mean": 0.48297119140625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 750,
@@ -1318,7 +1318,7 @@
       "ortho_residual_mean": 0.6531239748001099,
       "ortho_residual_max": 0.6991443037986755,
       "eta_mean": 0.486907958984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 760,
@@ -1335,7 +1335,7 @@
       "ortho_residual_mean": 0.6559689044952393,
       "ortho_residual_max": 0.7019146084785461,
       "eta_mean": 0.485626220703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 770,
@@ -1352,7 +1352,7 @@
       "ortho_residual_mean": 0.6587579250335693,
       "ortho_residual_max": 0.7053492069244385,
       "eta_mean": 0.481231689453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 780,
@@ -1369,7 +1369,7 @@
       "ortho_residual_mean": 0.6614612340927124,
       "ortho_residual_max": 0.7089318037033081,
       "eta_mean": 0.47833251953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 790,
@@ -1386,7 +1386,7 @@
       "ortho_residual_mean": 0.66400146484375,
       "ortho_residual_max": 0.711885929107666,
       "eta_mean": 0.4766845703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 800,
@@ -1403,7 +1403,7 @@
       "ortho_residual_mean": 0.6665392518043518,
       "ortho_residual_max": 0.7141812443733215,
       "eta_mean": 0.474853515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 810,
@@ -1420,7 +1420,7 @@
       "ortho_residual_mean": 0.668785572052002,
       "ortho_residual_max": 0.7164254784584045,
       "eta_mean": 0.474456787109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 820,
@@ -1437,7 +1437,7 @@
       "ortho_residual_mean": 0.6709722280502319,
       "ortho_residual_max": 0.7187692523002625,
       "eta_mean": 0.471099853515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 830,
@@ -1454,7 +1454,7 @@
       "ortho_residual_mean": 0.6731821298599243,
       "ortho_residual_max": 0.7215433716773987,
       "eta_mean": 0.466888427734375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 840,
@@ -1471,7 +1471,7 @@
       "ortho_residual_mean": 0.6754307150840759,
       "ortho_residual_max": 0.7243415117263794,
       "eta_mean": 0.46612548828125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 850,
@@ -1488,7 +1488,7 @@
       "ortho_residual_mean": 0.6776279211044312,
       "ortho_residual_max": 0.72667396068573,
       "eta_mean": 0.462799072265625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 860,
@@ -1505,7 +1505,7 @@
       "ortho_residual_mean": 0.6796327829360962,
       "ortho_residual_max": 0.7285494804382324,
       "eta_mean": 0.462066650390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 870,
@@ -1522,7 +1522,7 @@
       "ortho_residual_mean": 0.6815301179885864,
       "ortho_residual_max": 0.7307186126708984,
       "eta_mean": 0.460418701171875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 880,
@@ -1539,7 +1539,7 @@
       "ortho_residual_mean": 0.683340311050415,
       "ortho_residual_max": 0.732897937297821,
       "eta_mean": 0.45928955078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 890,
@@ -1556,7 +1556,7 @@
       "ortho_residual_mean": 0.6851664185523987,
       "ortho_residual_max": 0.7348694205284119,
       "eta_mean": 0.459381103515625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 900,
@@ -1573,7 +1573,7 @@
       "ortho_residual_mean": 0.6869370937347412,
       "ortho_residual_max": 0.7367554903030396,
       "eta_mean": 0.46087646484375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 910,
@@ -1590,7 +1590,7 @@
       "ortho_residual_mean": 0.6885901093482971,
       "ortho_residual_max": 0.7387979030609131,
       "eta_mean": 0.460662841796875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 920,
@@ -1607,7 +1607,7 @@
       "ortho_residual_mean": 0.690093994140625,
       "ortho_residual_max": 0.7404707670211792,
       "eta_mean": 0.459075927734375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 930,
@@ -1624,7 +1624,7 @@
       "ortho_residual_mean": 0.6916649341583252,
       "ortho_residual_max": 0.7418783903121948,
       "eta_mean": 0.455596923828125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 940,
@@ -1641,7 +1641,7 @@
       "ortho_residual_mean": 0.6930775046348572,
       "ortho_residual_max": 0.7436372637748718,
       "eta_mean": 0.4550323486328125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 950,
@@ -1658,7 +1658,7 @@
       "ortho_residual_mean": 0.6943411827087402,
       "ortho_residual_max": 0.7450562119483948,
       "eta_mean": 0.455963134765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 960,
@@ -1675,7 +1675,7 @@
       "ortho_residual_mean": 0.6955697536468506,
       "ortho_residual_max": 0.7466095089912415,
       "eta_mean": 0.455841064453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 970,
@@ -1692,7 +1692,7 @@
       "ortho_residual_mean": 0.6967890858650208,
       "ortho_residual_max": 0.7477500438690186,
       "eta_mean": 0.454437255859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 980,
@@ -1709,7 +1709,7 @@
       "ortho_residual_mean": 0.6979497671127319,
       "ortho_residual_max": 0.748778760433197,
       "eta_mean": 0.452880859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 990,
@@ -1726,7 +1726,7 @@
       "ortho_residual_mean": 0.699107825756073,
       "ortho_residual_max": 0.7500918507575989,
       "eta_mean": 0.45068359375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1000,
@@ -1743,7 +1743,7 @@
       "ortho_residual_mean": 0.7002445459365845,
       "ortho_residual_max": 0.7512787580490112,
       "eta_mean": 0.447418212890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1010,
@@ -1760,7 +1760,7 @@
       "ortho_residual_mean": 0.7012488842010498,
       "ortho_residual_max": 0.7526483535766602,
       "eta_mean": 0.44677734375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1020,
@@ -1777,7 +1777,7 @@
       "ortho_residual_mean": 0.7022268176078796,
       "ortho_residual_max": 0.7538149952888489,
       "eta_mean": 0.444549560546875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1030,
@@ -1794,7 +1794,7 @@
       "ortho_residual_mean": 0.7030766010284424,
       "ortho_residual_max": 0.7545192837715149,
       "eta_mean": 0.445770263671875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1040,
@@ -1811,7 +1811,7 @@
       "ortho_residual_mean": 0.7038480043411255,
       "ortho_residual_max": 0.7551128268241882,
       "eta_mean": 0.44818115234375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1050,
@@ -1828,7 +1828,7 @@
       "ortho_residual_mean": 0.7046962380409241,
       "ortho_residual_max": 0.7556708455085754,
       "eta_mean": 0.447265625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1060,
@@ -1845,7 +1845,7 @@
       "ortho_residual_mean": 0.7055392861366272,
       "ortho_residual_max": 0.7566203474998474,
       "eta_mean": 0.4441070556640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1070,
@@ -1862,7 +1862,7 @@
       "ortho_residual_mean": 0.7063266038894653,
       "ortho_residual_max": 0.757502555847168,
       "eta_mean": 0.44293212890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1080,
@@ -1879,7 +1879,7 @@
       "ortho_residual_mean": 0.7070409655570984,
       "ortho_residual_max": 0.7584084272384644,
       "eta_mean": 0.444122314453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1090,
@@ -1896,7 +1896,7 @@
       "ortho_residual_mean": 0.7077422738075256,
       "ortho_residual_max": 0.7591254115104675,
       "eta_mean": 0.442108154296875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1100,
@@ -1913,7 +1913,7 @@
       "ortho_residual_mean": 0.7083750367164612,
       "ortho_residual_max": 0.7599344253540039,
       "eta_mean": 0.441192626953125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1110,
@@ -1930,7 +1930,7 @@
       "ortho_residual_mean": 0.7089687585830688,
       "ortho_residual_max": 0.7607128620147705,
       "eta_mean": 0.43963623046875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1120,
@@ -1947,7 +1947,7 @@
       "ortho_residual_mean": 0.7095189094543457,
       "ortho_residual_max": 0.7612030506134033,
       "eta_mean": 0.4373016357421875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1130,
@@ -1964,7 +1964,7 @@
       "ortho_residual_mean": 0.7100459933280945,
       "ortho_residual_max": 0.7616094946861267,
       "eta_mean": 0.437408447265625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1140,
@@ -1981,7 +1981,7 @@
       "ortho_residual_mean": 0.7105331420898438,
       "ortho_residual_max": 0.7619790434837341,
       "eta_mean": 0.438568115234375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1150,
@@ -1998,7 +1998,7 @@
       "ortho_residual_mean": 0.7109500169754028,
       "ortho_residual_max": 0.762328028678894,
       "eta_mean": 0.44012451171875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1160,
@@ -2015,7 +2015,7 @@
       "ortho_residual_mean": 0.7113808393478394,
       "ortho_residual_max": 0.762974739074707,
       "eta_mean": 0.440338134765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1170,
@@ -2032,7 +2032,7 @@
       "ortho_residual_mean": 0.7118210792541504,
       "ortho_residual_max": 0.7634668350219727,
       "eta_mean": 0.43975830078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1180,
@@ -2049,7 +2049,7 @@
       "ortho_residual_mean": 0.7122077941894531,
       "ortho_residual_max": 0.7637026906013489,
       "eta_mean": 0.44061279296875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1190,
@@ -2066,7 +2066,7 @@
       "ortho_residual_mean": 0.7125561237335205,
       "ortho_residual_max": 0.7642002701759338,
       "eta_mean": 0.441741943359375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1200,
@@ -2083,7 +2083,7 @@
       "ortho_residual_mean": 0.7128943204879761,
       "ortho_residual_max": 0.7647882103919983,
       "eta_mean": 0.44110107421875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1210,
@@ -2100,7 +2100,7 @@
       "ortho_residual_mean": 0.713199257850647,
       "ortho_residual_max": 0.7652115821838379,
       "eta_mean": 0.440155029296875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1220,
@@ -2117,7 +2117,7 @@
       "ortho_residual_mean": 0.7134472131729126,
       "ortho_residual_max": 0.7655709385871887,
       "eta_mean": 0.440765380859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1230,
@@ -2134,7 +2134,7 @@
       "ortho_residual_mean": 0.7137097120285034,
       "ortho_residual_max": 0.7658936381340027,
       "eta_mean": 0.44195556640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1240,
@@ -2151,7 +2151,7 @@
       "ortho_residual_mean": 0.7139759063720703,
       "ortho_residual_max": 0.7662046551704407,
       "eta_mean": 0.44085693359375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1250,
@@ -2168,7 +2168,7 @@
       "ortho_residual_mean": 0.7141927480697632,
       "ortho_residual_max": 0.7664668560028076,
       "eta_mean": 0.441680908203125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1260,
@@ -2185,7 +2185,7 @@
       "ortho_residual_mean": 0.7144046425819397,
       "ortho_residual_max": 0.7665545344352722,
       "eta_mean": 0.442169189453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1270,
@@ -2202,7 +2202,7 @@
       "ortho_residual_mean": 0.7146329879760742,
       "ortho_residual_max": 0.7665692567825317,
       "eta_mean": 0.442779541015625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1280,
@@ -2219,7 +2219,7 @@
       "ortho_residual_mean": 0.7148786783218384,
       "ortho_residual_max": 0.7667263150215149,
       "eta_mean": 0.441314697265625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1290,
@@ -2236,7 +2236,7 @@
       "ortho_residual_mean": 0.7151060700416565,
       "ortho_residual_max": 0.7670328617095947,
       "eta_mean": 0.439605712890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1300,
@@ -2253,7 +2253,7 @@
       "ortho_residual_mean": 0.7152718305587769,
       "ortho_residual_max": 0.767382025718689,
       "eta_mean": 0.4403076171875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1310,
@@ -2270,7 +2270,7 @@
       "ortho_residual_mean": 0.7154296040534973,
       "ortho_residual_max": 0.767685055732727,
       "eta_mean": 0.441253662109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1320,
@@ -2287,7 +2287,7 @@
       "ortho_residual_mean": 0.7155910730361938,
       "ortho_residual_max": 0.7679149508476257,
       "eta_mean": 0.44122314453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1330,
@@ -2304,7 +2304,7 @@
       "ortho_residual_mean": 0.7157206535339355,
       "ortho_residual_max": 0.7680715322494507,
       "eta_mean": 0.44110107421875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1340,
@@ -2321,7 +2321,7 @@
       "ortho_residual_mean": 0.715844988822937,
       "ortho_residual_max": 0.7682965993881226,
       "eta_mean": 0.440093994140625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1350,
@@ -2338,7 +2338,7 @@
       "ortho_residual_mean": 0.7159782648086548,
       "ortho_residual_max": 0.7685005068778992,
       "eta_mean": 0.438690185546875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1360,
@@ -2355,7 +2355,7 @@
       "ortho_residual_mean": 0.716094434261322,
       "ortho_residual_max": 0.7686216831207275,
       "eta_mean": 0.438079833984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1370,
@@ -2372,7 +2372,7 @@
       "ortho_residual_mean": 0.7161891460418701,
       "ortho_residual_max": 0.7686023116111755,
       "eta_mean": 0.43829345703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1380,
@@ -2389,7 +2389,7 @@
       "ortho_residual_mean": 0.7162892818450928,
       "ortho_residual_max": 0.7685984373092651,
       "eta_mean": 0.4376220703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1390,
@@ -2406,7 +2406,7 @@
       "ortho_residual_mean": 0.7163838148117065,
       "ortho_residual_max": 0.768649160861969,
       "eta_mean": 0.4368896484375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1400,
@@ -2423,7 +2423,7 @@
       "ortho_residual_mean": 0.7164425253868103,
       "ortho_residual_max": 0.7687146663665771,
       "eta_mean": 0.43719482421875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1410,
@@ -2440,7 +2440,7 @@
       "ortho_residual_mean": 0.7165223360061646,
       "ortho_residual_max": 0.7688452005386353,
       "eta_mean": 0.43731689453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1420,
@@ -2457,7 +2457,7 @@
       "ortho_residual_mean": 0.7165946960449219,
       "ortho_residual_max": 0.7688854336738586,
       "eta_mean": 0.437225341796875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1430,
@@ -2474,7 +2474,7 @@
       "ortho_residual_mean": 0.7166613340377808,
       "ortho_residual_max": 0.7689105272293091,
       "eta_mean": 0.4370269775390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1440,
@@ -2491,7 +2491,7 @@
       "ortho_residual_mean": 0.7167104482650757,
       "ortho_residual_max": 0.7689482569694519,
       "eta_mean": 0.4370269775390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1450,
@@ -2508,7 +2508,7 @@
       "ortho_residual_mean": 0.7167534232139587,
       "ortho_residual_max": 0.7690066695213318,
       "eta_mean": 0.4375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1460,
@@ -2525,7 +2525,7 @@
       "ortho_residual_mean": 0.7167972326278687,
       "ortho_residual_max": 0.7689916491508484,
       "eta_mean": 0.437744140625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1470,
@@ -2542,7 +2542,7 @@
       "ortho_residual_mean": 0.7168359756469727,
       "ortho_residual_max": 0.7690229415893555,
       "eta_mean": 0.4378662109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1480,
@@ -2559,7 +2559,7 @@
       "ortho_residual_mean": 0.7168640494346619,
       "ortho_residual_max": 0.7690184116363525,
       "eta_mean": 0.4378662109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1490,
@@ -2576,7 +2576,7 @@
       "ortho_residual_mean": 0.7168889045715332,
       "ortho_residual_max": 0.769030749797821,
       "eta_mean": 0.43804931640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1500,
@@ -2593,7 +2593,7 @@
       "ortho_residual_mean": 0.7169128060340881,
       "ortho_residual_max": 0.7690473794937134,
       "eta_mean": 0.438079833984375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1510,
@@ -2610,7 +2610,7 @@
       "ortho_residual_mean": 0.7169384956359863,
       "ortho_residual_max": 0.7690266370773315,
       "eta_mean": 0.438262939453125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1520,
@@ -2627,7 +2627,7 @@
       "ortho_residual_mean": 0.7169690132141113,
       "ortho_residual_max": 0.7690420150756836,
       "eta_mean": 0.43792724609375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1530,
@@ -2644,7 +2644,7 @@
       "ortho_residual_mean": 0.7169923782348633,
       "ortho_residual_max": 0.7690982818603516,
       "eta_mean": 0.4372711181640625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1540,
@@ -2661,7 +2661,7 @@
       "ortho_residual_mean": 0.7170114517211914,
       "ortho_residual_max": 0.7691500782966614,
       "eta_mean": 0.437347412109375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1550,
@@ -2678,7 +2678,7 @@
       "ortho_residual_mean": 0.7170253396034241,
       "ortho_residual_max": 0.7691869735717773,
       "eta_mean": 0.43768310546875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1560,
@@ -2695,7 +2695,7 @@
       "ortho_residual_mean": 0.7170392274856567,
       "ortho_residual_max": 0.7691896557807922,
       "eta_mean": 0.438140869140625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1570,
@@ -2712,7 +2712,7 @@
       "ortho_residual_mean": 0.7170525789260864,
       "ortho_residual_max": 0.7692077159881592,
       "eta_mean": 0.438507080078125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1580,
@@ -2729,7 +2729,7 @@
       "ortho_residual_mean": 0.7170649766921997,
       "ortho_residual_max": 0.7692379951477051,
       "eta_mean": 0.438629150390625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1590,
@@ -2746,7 +2746,7 @@
       "ortho_residual_mean": 0.7170729637145996,
       "ortho_residual_max": 0.7692812085151672,
       "eta_mean": 0.438690185546875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1600,
@@ -2763,7 +2763,7 @@
       "ortho_residual_mean": 0.7170835733413696,
       "ortho_residual_max": 0.7693086266517639,
       "eta_mean": 0.438934326171875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1610,
@@ -2780,7 +2780,7 @@
       "ortho_residual_mean": 0.7170909643173218,
       "ortho_residual_max": 0.7693270444869995,
       "eta_mean": 0.43902587890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1620,
@@ -2797,7 +2797,7 @@
       "ortho_residual_mean": 0.7170990109443665,
       "ortho_residual_max": 0.7693331837654114,
       "eta_mean": 0.43902587890625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1630,
@@ -2814,7 +2814,7 @@
       "ortho_residual_mean": 0.7171066999435425,
       "ortho_residual_max": 0.7693577408790588,
       "eta_mean": 0.438751220703125,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1640,
@@ -2831,7 +2831,7 @@
       "ortho_residual_mean": 0.717111349105835,
       "ortho_residual_max": 0.769368052482605,
       "eta_mean": 0.43853759765625,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1650,
@@ -2848,7 +2848,7 @@
       "ortho_residual_mean": 0.7171133160591125,
       "ortho_residual_max": 0.7693735957145691,
       "eta_mean": 0.438323974609375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1660,
@@ -2865,7 +2865,7 @@
       "ortho_residual_mean": 0.7171157002449036,
       "ortho_residual_max": 0.7693704962730408,
       "eta_mean": 0.4382171630859375,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1670,
@@ -2882,7 +2882,7 @@
       "ortho_residual_mean": 0.7171186208724976,
       "ortho_residual_max": 0.7693738341331482,
       "eta_mean": 0.4383544921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1680,
@@ -2899,7 +2899,7 @@
       "ortho_residual_mean": 0.7171194553375244,
       "ortho_residual_max": 0.7693747878074646,
       "eta_mean": 0.4383544921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1690,
@@ -2916,7 +2916,7 @@
       "ortho_residual_mean": 0.7171210050582886,
       "ortho_residual_max": 0.7693758606910706,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1700,
@@ -2933,7 +2933,7 @@
       "ortho_residual_mean": 0.7171218395233154,
       "ortho_residual_max": 0.7693678140640259,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1710,
@@ -2950,7 +2950,7 @@
       "ortho_residual_mean": 0.7171233892440796,
       "ortho_residual_max": 0.7693658471107483,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1720,
@@ -2967,7 +2967,7 @@
       "ortho_residual_mean": 0.7171252965927124,
       "ortho_residual_max": 0.7693678140640259,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1730,
@@ -2984,7 +2984,7 @@
       "ortho_residual_mean": 0.7171262502670288,
       "ortho_residual_max": 0.7693696022033691,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1740,
@@ -3001,7 +3001,7 @@
       "ortho_residual_mean": 0.7171270847320557,
       "ortho_residual_max": 0.7693681716918945,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1750,
@@ -3018,7 +3018,7 @@
       "ortho_residual_mean": 0.7171282768249512,
       "ortho_residual_max": 0.76936936378479,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1760,
@@ -3035,7 +3035,7 @@
       "ortho_residual_mean": 0.7171292304992676,
       "ortho_residual_max": 0.7693710327148438,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1770,
@@ -3052,7 +3052,7 @@
       "ortho_residual_mean": 0.7171294689178467,
       "ortho_residual_max": 0.7693686485290527,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1780,
@@ -3069,7 +3069,7 @@
       "ortho_residual_mean": 0.7171293497085571,
       "ortho_residual_max": 0.7693696022033691,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1790,
@@ -3086,7 +3086,7 @@
       "ortho_residual_mean": 0.7171298861503601,
       "ortho_residual_max": 0.7693762183189392,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1800,
@@ -3103,7 +3103,7 @@
       "ortho_residual_mean": 0.7171304225921631,
       "ortho_residual_max": 0.7693774700164795,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1810,
@@ -3120,7 +3120,7 @@
       "ortho_residual_mean": 0.7171304225921631,
       "ortho_residual_max": 0.7693721055984497,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1820,
@@ -3137,7 +3137,7 @@
       "ortho_residual_mean": 0.7171304225921631,
       "ortho_residual_max": 0.7693684697151184,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1830,
@@ -3154,7 +3154,7 @@
       "ortho_residual_mean": 0.717130184173584,
       "ortho_residual_max": 0.7693670988082886,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1840,
@@ -3171,7 +3171,7 @@
       "ortho_residual_mean": 0.717130184173584,
       "ortho_residual_max": 0.7693667411804199,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1850,
@@ -3188,7 +3188,7 @@
       "ortho_residual_mean": 0.7171300649642944,
       "ortho_residual_max": 0.769366443157196,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1860,
@@ -3205,7 +3205,7 @@
       "ortho_residual_mean": 0.7171298861503601,
       "ortho_residual_max": 0.7693659067153931,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1870,
@@ -3222,7 +3222,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693665027618408,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1880,
@@ -3239,7 +3239,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693673372268677,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1890,
@@ -3256,7 +3256,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693673968315125,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1900,
@@ -3273,7 +3273,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693668007850647,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1910,
@@ -3290,7 +3290,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693662643432617,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1920,
@@ -3307,7 +3307,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693660855293274,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1930,
@@ -3324,7 +3324,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1940,
@@ -3341,7 +3341,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1950,
@@ -3358,7 +3358,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1960,
@@ -3375,7 +3375,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1970,
@@ -3392,7 +3392,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1980,
@@ -3409,7 +3409,7 @@
       "ortho_residual_mean": 0.7171297669410706,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 1990,
@@ -3426,7 +3426,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     },
     {
       "step": 2000,
@@ -3443,7 +3443,7 @@
       "ortho_residual_mean": 0.7171297073364258,
       "ortho_residual_max": 0.7693659663200378,
       "eta_mean": 0.438446044921875,
-      "ssn_gamma_mean": 0.9990234375
+      "ssn_gamma_mean": 1.0
     }
   ]
 }
