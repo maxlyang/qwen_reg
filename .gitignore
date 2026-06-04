@@ -24,3 +24,18 @@ ACM_low_memory-6.pdf
 
 # local runtime artifacts
 .runtime/
+continue_pretrain.py
+train_ska_retrofit.py
+train_ska_finetune.py
+train_ska_phase4_retrieval.py
+run_all.sh
+ska_distill/train.py
+qwen_ska_reg/smoke_test.py
+qwen_ska_reg/display.py
+qwen_ska_reg/plot_sweep.py
+qwen_ska_reg/scripts/test_grad_flow.py
+__pycache__/
+*.pyc
+.claude/
+qwen_ska_reg/results/logs/
+qwen_ska_reg/results/
